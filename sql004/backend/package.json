@@ -1,0 +1,21 @@
+{
+  "name": "wy-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "sql004 课程项目后端：Node.js + Express，RESTful + MVC，端口 8806",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mammoth": "^1.13.0",
+    "mysql2": "^3.24.6",
+    "officeparser": "^8.4.1",
+    "pdf-parse": "^2.4.5",
+    "word-extractor": "^1.0.4"
+  }
+}

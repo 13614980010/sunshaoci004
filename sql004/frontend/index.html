@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙绍词 | 学号：806 | 时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+  功能：项目首页，展示项目信息与所有已完成页面的导航入口，背景为 canvas 粒子动画
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>孙绍词 · 课程项目</title>
+  <link rel="stylesheet" href="./css/index.css">
+</head>
+<body>
+  <canvas id="wy_canvas"></canvas>
+
+  <main class="wy_main">
+    <header class="wy_header">
+      <p class="wy_eyebrow">COURSE PROJECT · 806</p>
+      <h1 class="wy_title">课程项目（待定）</h1>
+      <p class="wy_subtitle">原生 HTML / CSS / JavaScript · Node.js + Express · MySQL</p>
+
+      <dl class="wy_meta">
+        <div class="wy_meta_item">
+          <dt>姓名</dt>
+          <dd>孙绍词</dd>
+        </div>
+        <div class="wy_meta_item">
+          <dt>学号</dt>
+          <dd>806</dd>
+        </div>
+        <div class="wy_meta_item">
+          <dt>项目类别</dt>
+          <dd>自选</dd>
+        </div>
+        <div class="wy_meta_item">
+          <dt>技术栈</dt>
+          <dd>原生前端 + Express</dd>
+        </div>
+      </dl>
+    </header>
+
+    <section class="wy_nav" aria-labelledby="wy_nav_title">
+      <div class="wy_nav_head">
+        <h2 id="wy_nav_title">页面导航</h2>
+        <span class="wy_nav_count" id="wy_nav_count">7 个页面</span>
+      </div>
+
+      <div class="wy_grid" id="wy_grid">
+        <a class="wy_card" href="./index.html">
+          <span class="wy_card_no">01</span>
+          <h3 class="wy_card_title">首页</h3>
+          <p class="wy_card_desc">项目信息与全部页面入口，canvas 粒子背景。</p>
+          <span class="wy_card_go">进入 →</span>
+        </a>
+
+        <a class="wy_card" href="./database.html">
+          <span class="wy_card_no">02</span>
+          <h3 class="wy_card_title">数据库连接测试</h3>
+          <p class="wy_card_desc">输入用户名与密码连接 MySQL，成功与失败均有提示。</p>
+          <span class="wy_card_go">进入 →</span>
+        </a>
+
+        <a class="wy_card" href="./news.html">
+          <span class="wy_card_no">03</span>
+          <h3 class="wy_card_title">科技新闻列表</h3>
+          <p class="wy_card_desc">展示后端接口地址，并渲染 wy_news 表中的新闻数据。</p>
+          <span class="wy_card_go">进入 →</span>
+        </a>
+
+        <a class="wy_card" href="./gallery.html">
+          <span class="wy_card_no">04</span>
+          <h3 class="wy_card_title">图文列表</h3>
+          <p class="wy_card_desc">图文卡片网格，展示接口地址与 ssc_gallery 表中的图片和文字。</p>
+          <span class="wy_card_go">进入 →</span>
+        </a>
+
+        <a class="wy_card" href="./chat.html">
+          <span class="wy_card_no">05</span>
+          <h3 class="wy_card_title">美食街在线客服</h3>
+          <p class="wy_card_desc">中华美食街客服，文字 / 语音提问，只答营业时间 / 招牌菜 / 配送范围，支持双平台切换。</p>
+          <span class="wy_card_go">进入 →</span>
+        </a>
+
+        <a class="wy_card" href="./kb.html">
+          <span class="wy_card_no">06</span>
+          <h3 class="wy_card_title">知识库问答（RAG）</h3>
+          <p class="wy_card_desc">上传 PDF / TXT / DOC / DOCX / PPT，后端解析切片入库，按知识库内容回答并展示命中来源。</p>
+          <span class="wy_card_go">进入 →</span>
+        </a>
+
+        <a class="wy_card" href="./llm-trace.html">
+          <span class="wy_card_no">07</span>
+          <h3 class="wy_card_title">LLM 操作痕迹展示</h3>
+          <p class="wy_card_desc">一页演示双平台 AI 客服、知识库问答、图像识别、语音识别，右侧实时记录每一步操作痕迹。</p>
+          <span class="wy_card_go">进入 →</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="wy_footer">
+      <p>孙绍词 · 学号 806 · 2026</p>
+      <p class="wy_footer_hint">后端端口 8806 · 接口前缀 /api</p>
+    </footer>
+  </main>
+
+  <script src="./js/index.js"></script>
+</body>
+</html>

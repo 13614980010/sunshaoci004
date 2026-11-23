@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 姓名：孙绍词 | 学号：806 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash -->
+  <title>课程实践 · LLM 操作痕迹展示 · 孙绍词</title>
+  <link rel="stylesheet" href="./css/llm-trace.css">
+</head>
+<body>
+  <header class="wy_header">
+    <a class="wy_back" href="./index.html">← 返回首页</a>
+    <h1 class="wy_title">课程实践 · LLM 操作痕迹展示</h1>
+    <p class="wy_desc">四个可现场操作的演示：双平台 AI 客服、知识库问答（RAG）、图像识别、语音识别。每一步操作都会记录到右侧「操作痕迹」，接口返回同时打印在浏览器控制台。</p>
+  </header>
+
+  <main class="wy_layout">
+    <div class="wy_demos">
+      <!-- 01 AI 客服 -->
+      <section class="wy_card" id="wy_sec_chat">
+        <h2 class="wy_card_title"><span class="wy_no">01</span>AI 客服（硅基流动 / 七牛切换）</h2>
+        <div class="wy_row">
+          <label class="wy_label" for="wy_provider">AI 平台</label>
+          <select class="wy_select" id="wy_provider">
+            <option value="siliconflow">硅基流动</option>
+            <option value="qiniu">七牛云</option>
+          </select>
+          <span class="wy_hint" id="wy_chat_hint">接口：POST /api/chat</span>
+        </div>
+        <div class="wy_chat" id="wy_chat_list">
+          <div class="wy_bubble wy_bubble--ai">您好，这里是中华美食街在线客服，请问营业时间、招牌菜还是配送范围？</div>
+        </div>
+        <div class="wy_row wy_row--tight">
+          <input class="wy_input" id="wy_chat_input" type="text" maxlength="300" placeholder="输入问题，例如：你们几点营业？">
+          <button class="wy_btn" id="wy_chat_send" type="button">发送</button>
+        </div>
+      </section>
+
+      <!-- 02 知识库 -->
+      <section class="wy_card" id="wy_sec_kb">
+        <h2 class="wy_card_title"><span class="wy_no">02</span>知识库问答（RAG）</h2>
+        <div class="wy_row">
+          <label class="wy_btn wy_btn--ghost" for="wy_kb_file">上传文件</label>
+          <input id="wy_kb_file" type="file" accept=".txt,.md,.doc,.docx,.pdf,.ppt,.pptx" multiple hidden>
+          <span class="wy_hint" id="wy_kb_hint">接口：POST /api/kb/upload · GET /api/kb/docs</span>
+        </div>
+        <div class="wy_row wy_row--tight">
+          <input class="wy_input" id="wy_kb_question" type="text" maxlength="300" placeholder="例如：配送费怎么算？">
+          <button class="wy_btn" id="wy_kb_ask" type="button">提问</button>
+        </div>
+        <div class="wy_result" id="wy_kb_answer">上传文件后提问，答案只来自知识库内容。</div>
+        <div class="wy_sources" id="wy_kb_sources"></div>
+      </section>
+
+      <!-- 03 图像识别 -->
+      <section class="wy_card" id="wy_sec_vision">
+        <h2 class="wy_card_title"><span class="wy_no">03</span>图像识别（Qwen3-VL）</h2>
+        <div class="wy_row">
+          <label class="wy_btn wy_btn--ghost" for="wy_vision_file">选择图片</label>
+          <input id="wy_vision_file" type="file" accept="image/*" hidden>
+          <button class="wy_btn" id="wy_vision_run" type="button" disabled>开始识别</button>
+          <span class="wy_hint" id="wy_vision_hint">接口：POST /api/vision</span>
+        </div>
+        <div class="wy_vision_body">
+          <img class="wy_preview" id="wy_vision_preview" alt="待识别图片" hidden>
+          <div class="wy_result wy_result--flex" id="wy_vision_answer">选择一张图片，点击「开始识别」。</div>
+        </div>
+      </section>
+
+      <!-- 04 语音识别 -->
+      <section class="wy_card" id="wy_sec_asr">
+        <h2 class="wy_card_title"><span class="wy_no">04</span>语音识别（七牛 ASR）</h2>
+        <div class="wy_row">
+          <button class="wy_mic" id="wy_asr_btn" type="button" title="点击开始录音" aria-label="语音输入">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+              <path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path>
+              <line x1="12" y1="17.5" x2="12" y2="21"></line>
+              <line x1="8.5" y1="21" x2="15.5" y2="21"></line>
+            </svg>
+          </button>
+          <span class="wy_hint" id="wy_asr_hint">接口：POST /api/asr · 单次最长 60 秒</span>
+        </div>
+        <div class="wy_result" id="wy_asr_answer">点击麦克风开始说话，再次点击结束并识别。</div>
+      </section>
+    </div>
+
+    <aside class="wy_trace">
+      <div class="wy_trace_head">
+        <h2 class="wy_trace_title">操作痕迹</h2>
+        <button class="wy_trace_clear" id="wy_trace_clear" type="button">清空</button>
+      </div>
+      <ol class="wy_trace_list" id="wy_trace_list"></ol>
+    </aside>
+  </main>
+
+  <script src="./js/llm-trace.js"></script>
+</body>
+</html>

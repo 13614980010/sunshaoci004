@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙绍词 | 学号：806 | 时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+  功能：图文列表页，展示后端接口地址，并以图文卡片渲染数据库 wy_gallery 表中的数据
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图文列表 · 孙绍词</title>
+  <link rel="stylesheet" href="./css/gallery.css">
+</head>
+<body>
+  <main class="wy_wrap">
+    <header class="wy_head">
+      <p class="wy_eyebrow">PHOTO STORY · 806</p>
+      <h1 class="wy_title">图文列表</h1>
+      <p class="wy_desc">数据来源：MySQL 数据库表 <code class="wy_code">ssc_gallery</code>，由后端接口 <code class="wy_code">GET /api/gallery</code> 读取后返回本页面。</p>
+    </header>
+
+    <section class="wy_api">
+      <span class="wy_api_tag">后端接口</span>
+      <a class="wy_api_link" id="wy_api_link" href="/api/gallery" target="_blank" rel="noopener">/api/gallery</a>
+      <span class="wy_api_method">GET</span>
+    </section>
+
+    <div class="wy_status" id="wy_status">正在加载图文数据...</div>
+
+    <section class="wy_gallery" id="wy_gallery"></section>
+
+    <footer class="wy_footer">
+      <a class="wy_link" href="./index.html">← 返回首页</a>
+    </footer>
+  </main>
+
+  <script src="./js/gallery.js"></script>
+</body>
+</html>

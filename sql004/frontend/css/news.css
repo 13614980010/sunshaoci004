@@ -1,0 +1,217 @@
+/*
+  姓名：孙绍词 | 学号：806 | 时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+  功能：科技新闻列表页样式，接口地址栏 + 状态提示 + 新闻卡片列表
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  padding: 48px 18px 56px;
+  background: radial-gradient(circle at 20% 0%, #14224a 0%, #070b18 55%, #04060f 100%);
+  color: #e8eefc;
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+}
+
+.wy_wrap {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.wy_head {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.wy_eyebrow {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #5eead4;
+  margin-bottom: 12px;
+}
+
+.wy_title {
+  font-size: 34px;
+  letter-spacing: 3px;
+  background: linear-gradient(120deg, #ffffff 15%, #9ee8ff 60%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wy_desc {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #93a3c4;
+  line-height: 1.9;
+}
+
+.wy_code {
+  font-family: Consolas, monospace;
+  color: #7dd3fc;
+  background: rgba(125, 211, 252, 0.12);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* 接口地址栏 */
+.wy_api {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  margin-bottom: 16px;
+}
+
+.wy_api_tag {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #93a3c4;
+}
+
+.wy_api_link {
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  color: #5eead4;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.wy_api_link:hover {
+  text-decoration: underline;
+}
+
+.wy_api_method {
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(129, 140, 248, 0.18);
+  color: #c7d2fe;
+}
+
+/* 状态提示 */
+.wy_status {
+  font-size: 13px;
+  color: #93a3c4;
+  padding: 10px 4px 16px;
+  line-height: 1.9;
+}
+
+.wy_status--ok {
+  color: #99f6e4;
+}
+
+.wy_status--err {
+  color: #fecaca;
+}
+
+/* 新闻列表 */
+.wy_list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wy_news {
+  padding: 20px 22px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(10px);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.wy_news:hover {
+  transform: translateY(-3px);
+  border-color: rgba(94, 234, 212, 0.4);
+}
+
+.wy_news_top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.wy_news_no {
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(94, 234, 212, 0.14);
+  color: #5eead4;
+}
+
+.wy_news_title {
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: 0.5px;
+  color: #f1f5ff;
+}
+
+.wy_news_summary {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #a9b8d6;
+}
+
+.wy_news_meta {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.18);
+  font-size: 12px;
+  color: #6f7f9f;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.wy_news_meta span {
+  white-space: nowrap;
+}
+
+.wy_empty {
+  padding: 26px 20px;
+  border: 1px dashed rgba(148, 163, 184, 0.3);
+  border-radius: 14px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 2;
+  color: #93a3c4;
+}
+
+.wy_footer {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.wy_link {
+  font-size: 13px;
+  color: #a5b4fc;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.wy_link:hover {
+  color: #5eead4;
+}
+
+@media (max-width: 560px) {
+  .wy_title {
+    font-size: 26px;
+  }
+
+  .wy_news {
+    padding: 16px 16px;
+  }
+}
