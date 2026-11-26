@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙绍词 | 学号：806 | 时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+  功能：科技新闻列表页，展示后端接口地址，并渲染数据库 wy_news 表中的新闻数据
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科技新闻 · 孙绍词</title>
+  <link rel="stylesheet" href="./css/news.css">
+</head>
+<body>
+  <main class="wy_wrap">
+    <header class="wy_head">
+      <p class="wy_eyebrow">TECH NEWS · 806</p>
+      <h1 class="wy_title">科技新闻</h1>
+      <p class="wy_desc">数据来源：MySQL 数据库表 <code class="wy_code">wy_news</code>，由后端接口 <code class="wy_code">GET /api/news</code> 读取后返回本页面。</p>
+    </header>
+
+    <section class="wy_api">
+      <span class="wy_api_tag">后端接口</span>
+      <a class="wy_api_link" id="wy_api_link" href="/api/news" target="_blank" rel="noopener">/api/news</a>
+      <span class="wy_api_method">GET</span>
+    </section>
+
+    <div class="wy_status" id="wy_status">正在加载新闻数据...</div>
+
+    <section class="wy_list" id="wy_list"></section>
+
+    <footer class="wy_footer">
+      <a class="wy_link" href="./index.html">← 返回首页</a>
+    </footer>
+  </main>
+
+  <script src="./js/news.js"></script>
+</body>
+</html>
