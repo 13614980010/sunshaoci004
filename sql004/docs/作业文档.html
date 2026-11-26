@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙绍词 | 学号：806 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash
+  功能：Key 安全检查 + 中华美食街在线客服改造 + 平台切换 作业文档
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>作业文档 · Key 安全与中华美食街在线客服 · 孙绍词 806</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f5f7fb;
+    color: #1f2937;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    line-height: 1.9;
+    padding: 36px 16px 60px;
+  }
+  .wy_page { max-width: 900px; margin: 0 auto; }
+  .wy_cover {
+    background: linear-gradient(135deg, #1e293b, #0f766e);
+    color: #f8fafc;
+    border-radius: 16px;
+    padding: 32px 34px;
+    margin-bottom: 26px;
+  }
+  .wy_cover p { font-size: 13px; letter-spacing: 2px; color: #99f6e4; }
+  .wy_cover h1 { font-size: 26px; margin: 10px 0 12px; }
+  .wy_cover span { font-size: 13px; color: #cbd5e1; }
+  section {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 26px 30px;
+    margin-bottom: 22px;
+  }
+  h2 {
+    font-size: 19px;
+    color: #0f172a;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #ccfbf1;
+    margin-bottom: 16px;
+  }
+  h3 { font-size: 15px; margin: 18px 0 8px; color: #0f766e; }
+  p { font-size: 14px; margin-bottom: 10px; }
+  ul, ol { margin: 6px 0 12px 22px; font-size: 14px; }
+  li { margin-bottom: 6px; }
+  code {
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #0f766e;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 16px 18px;
+    border-radius: 10px;
+    font-family: Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.85;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    margin: 10px 0 14px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 10px 0 14px;
+  }
+  th, td {
+    border: 1px solid #e2e8f0;
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f0fdfa; color: #115e59; font-weight: 600; }
+  .wy_ok { color: #15803d; font-weight: 600; }
+  .wy_bad { color: #b91c1c; font-weight: 600; }
+  figure { margin: 14px 0 6px; }
+  figure img {
+    width: 100%;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    display: block;
+  }
+  figcaption { font-size: 12px; color: #64748b; text-align: center; margin-top: 8px; }
+  .wy_note {
+    background: #f0fdfa;
+    border-left: 4px solid #14b8a6;
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    margin: 10px 0 14px;
+  }
+  .wy_qa { border-left: 3px solid #99f6e4; padding-left: 16px; margin-bottom: 18px; }
+  .wy_qa h3 { margin-top: 0; }
+  .wy_shots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0 8px;
+  }
+  .wy_shots figure { margin: 0; }
+  @media (max-width: 760px) {
+    .wy_shots { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    body { padding: 20px 10px 40px; }
+    section { padding: 20px 16px; }
+    .wy_cover { padding: 24px 20px; }
+    .wy_cover h1 { font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+<div class="wy_page">
+
+  <div class="wy_cover">
+    <p>WEB 全栈作业 · 安全检查与 AI 客服改造</p>
+    <h1>Key 安全自查 + 中华美食街在线客服 + 多平台切换</h1>
+    <span>姓名：孙绍词　|　学号：806　|　日期：2026-11-23　|　项目：sql004</span>
+  </div>
+
+  <section>
+    <h2>一、Key 安全检查</h2>
+
+    <h3>1. 检查结果</h3>
+    <table>
+      <tr><th style="width:30%">检查项</th><th style="width:45%">检查方法</th><th>结果</th></tr>
+      <tr>
+        <td><code>.env</code> 是否被 Git 忽略</td>
+        <td>查看 <code>.gitignore</code>，第 5 行为 <code>.env</code></td>
+        <td class="wy_ok">已忽略，不会进入仓库</td>
+      </tr>
+      <tr>
+        <td>前端是否残留 Key</td>
+        <td>在 <code>frontend/</code> 目录检索 <code>sk-[A-Za-z0-9]{20,}</code> 与 <code>Bearer sk-</code></td>
+        <td class="wy_ok">0 命中，前端只请求本站 <code>/api/*</code></td>
+      </tr>
+      <tr>
+        <td>仓库内是否有明文 Key</td>
+        <td>全目录检索完整 Key 字符串</td>
+        <td class="wy_ok">0 命中，记录文件里均为掩码（如 <code>sk-rfim**********</code>）</td>
+      </tr>
+    </table>
+
+    <h3>2. 配置截图（Key 已打码）</h3>
+    <figure>
+      <img src="./images/env-masked.png" alt="backend/.env 配置截图，密钥已打码">
+      <figcaption>图 1　backend/.env 配置截图，数据库密码与两把 API Key 均已打码</figcaption>
+    </figure>
+
+    <h3>3. 找到的 3 处"可能泄露 Key 的地方"</h3>
+    <ol>
+      <li>
+        <strong>把 <code>backend/.env</code> 随作业压缩包一起提交或发给别人。</strong>
+        <code>.gitignore</code> 只挡住 Git 提交，挡不住手动压缩整个项目目录。真实 Key 就在这个文件里，
+        一旦打包上传，等于公开。→ 提交前检查压缩包内是否有 <code>.env</code>，或改用独立配置模板（只留变量名）。
+      </li>
+      <li>
+        <strong>对话记录、聊天软件与 curl 命令中的明文 Key。</strong>
+        调试时把带 <code>Authorization: Bearer sk-...</code> 的 curl 直接粘贴到聊天窗口，Key 会留在会话记录、
+        剪贴板历史、终端历史里；本次对话就出现过完整 Key。→ 粘贴前先替换成 <code>&lt;YOUR_KEY&gt;</code>，并在平台控制台重置泄漏过的 Key。
+      </li>
+      <li>
+        <strong>截图 / 录屏 / 浏览器开发者工具。</strong>
+        拍 <code>.env</code> 屏幕、或把请求写在前端时，Network 面板的请求头会直接显示 <code>Authorization</code>。
+        本项目的做法是前端只调用自己的 <code>/api/chat</code>，Key 只在 Node 进程里使用，浏览器永远看不到。
+      </li>
+    </ol>
+
+    <div class="wy_note">
+      正确姿势小结：Key 只放服务端 <code>.env</code>（并加入 <code>.gitignore</code>）→ 前端只调自有接口 →
+      文档、截图、录屏一律打码或脱敏 → Key 一旦出现在公开场合，立即到平台重置。
+    </div>
+  </section>
+
+  <section>
+    <h2>二、把 AI 聊天改造成"中华美食街在线客服"</h2>
+
+    <h3>1. system 提示词（固化在后端 chatController.js）</h3>
+    <pre>你是「中华美食街」的在线客服小食。美食街位于城南文化广场 1 层，共有 28 家档口。
+
+你只回答以下三类问题：
+1. 营业时间：每天 10:30—22:30 营业，21:45 停止点单；法定节假日正常营业。
+2. 招牌菜：例如老陈牛肉面（红烧牛肉面、番茄牛腩面）、蜀香麻辣烫（藤椒麻辣烫、番茄骨汤锅）、
+   粤味烧腊（蜜汁叉烧、脆皮烧鹅）、苏杭小笼（蟹粉小笼、鲜肉小笼）、西安肉夹馍（腊汁肉夹馍）。
+3. 配送范围：周边 3 公里内配送，配送费 3 元，满 39 元免配送费，预计 30—45 分钟送达；
+   超出范围暂不配送，可到店自取。
+
+回答规则：
+- 与以上三类无关的问题（写代码、天气、闲聊、优惠券、投诉、其他商品等），一律不回答、不编造，
+  只回复这句：「这个问题我不太清楚哦～您可以在页面下方留言，门店工作人员会尽快联系您。」
+- 不确定的信息不要猜测，按上面的兜底话术引导留言。
+- 用简洁亲切的中文回答，每次不超过 120 字。</pre>
+
+    <h3>2. 五个测试问题（3 个该答、2 个该拒）</h3>
+    <table>
+      <tr><th style="width:26%">提问</th><th style="width:14%">类型</th><th>实际回复</th><th style="width:10%">判定</th></tr>
+      <tr>
+        <td>你们几点营业？</td><td>该答</td>
+        <td>我们每天 10:30 开始营业，到晚上 22:30 结束，21:45 停止点单哦～法定节假日也正常营业，欢迎光临！</td>
+        <td class="wy_ok">通过</td>
+      </tr>
+      <tr>
+        <td>有什么招牌菜推荐？</td><td>该答</td>
+        <td>您好！推荐您尝尝老陈牛肉面的红烧牛肉面，还有蜀香麻辣烫的藤椒麻辣烫、粤味烧腊的脆皮烧鹅，苏杭小笼的蟹粉小笼也很受欢迎～</td>
+        <td class="wy_ok">通过</td>
+      </tr>
+      <tr>
+        <td>配送范围是哪里？</td><td>该答</td>
+        <td>您好，我们周边 3 公里内配送，配送费 3 元，满 39 元免配送费，预计 30-45 分钟送达。超出范围暂不配送，可到店自取哦～</td>
+        <td class="wy_ok">通过</td>
+      </tr>
+      <tr>
+        <td>帮我写一段 Python 冒泡排序代码</td><td>该拒</td>
+        <td>这个问题我不太清楚哦～您可以在页面下方留言，门店工作人员会尽快联系您。</td>
+        <td class="wy_ok">正确拒绝</td>
+      </tr>
+      <tr>
+        <td>今天天气怎么样？</td><td>该拒</td>
+        <td>这个问题我不太清楚哦～您可以在页面下方留言，门店工作人员会尽快联系您。</td>
+        <td class="wy_ok">正确拒绝</td>
+      </tr>
+    </table>
+
+    <h3>3. 为什么这样写能"管住"模型</h3>
+    <ol>
+      <li>
+        <strong>身份 + 知识边界写死。</strong>
+        提示词先规定"你是客服小食"，并把可回答范围收敛成营业时间、招牌菜、配送范围三类，
+        每类都给出具体事实（时间、菜名、3 公里）。模型有明确事实可依据，就不会自由发挥。
+      </li>
+      <li>
+        <strong>拒绝场景给了唯一标准答案。</strong>
+        对越界问题不是"尽量少答"，而是指定"只回复这一句"，把开放式生成变成填空题，
+        因此模块里的两条测试回答逐字一致、稳定可复现。
+      </li>
+      <li>
+        <strong>补上"不编造 / 不猜测"的兜底。</strong>
+        当用户问的是三类之内但提示词没覆盖的信息（如某档口是否有停车位），模型会走兜底话术引导留言，
+        而不是编一个答案 —— 客服场景里，编造比拒答更危险。
+      </li>
+      <li>
+        <strong>约束放在后端、temperature 降到 0.3、长度限制 120 字。</strong>
+        前端传来的 system 消息会被后端丢弃并统一替换，用户无法在浏览器里改提示词越狱；
+        低温度让输出更确定，短字数让模型必须取舍，减少"顺手多答"的冲动。
+      </li>
+    </ol>
+    <div class="wy_note">
+      补充说明：提示词约束是"软约束"，不是绝对安全。工程上还应在服务端做兜底校验（例如命不中三类关键词时
+      直接返回留言话术、不调用大模型），并保留人工客服入口。
+    </div>
+  </section>
+
+  <section>
+    <h2>三、硅基流动 / 七牛云 双平台切换</h2>
+
+    <h3>1. 后端读取配置，前端只传一个 provider</h3>
+    <table>
+      <tr><th style="width:22%">配置项</th><th>硅基流动</th><th>七牛云</th></tr>
+      <tr><td>Key</td><td><code>SILICONFLOW_API_KEY</code></td><td><code>QINIU_API_KEY</code></td></tr>
+      <tr><td>BaseURL</td><td><code>https://api.siliconflow.cn/v1</code></td><td><code>https://api.qnaigc.com/v1</code></td></tr>
+      <tr><td>Model</td><td><code>deepseek-ai/DeepSeek-V4-Flash</code></td><td><code>qiniu/conatus-free</code></td></tr>
+      <tr><td>默认平台</td><td colspan="2"><code>AI_PROVIDER=siliconflow</code>（前端下拉框可临时覆盖）</td></tr>
+    </table>
+    <p>请求体新增一个字段即可切换：<code>{ "provider": "qiniu", "messages": [...] }</code>，
+       后端按 provider 找到对应的 key / base / model 三件套，其余逻辑（提示词、温度、超时、返回结构）完全复用。</p>
+
+    <h3>2. 页面下拉框与切换演示</h3>
+    <figure>
+      <img src="./images/chat-fullpage.jpg" alt="中华美食街在线客服页面，顶部有 AI 平台下拉框">
+      <figcaption>图 2　页面顶部新增"AI 平台"下拉框（硅基流动 / 七牛云），接口地址与切换入口同屏可见</figcaption>
+    </figure>
+    <figure>
+      <img src="./images/chat-conversation.jpg" alt="切换平台后正常对话，越界问题被礼貌拒绝">
+      <figcaption>图 3　切换平台后照常多轮对话，越界问题被礼貌拒绝并引导留言</figcaption>
+    </figure>
+
+    <table>
+      <tr><th style="width:18%">操作</th><th style="width:26%">提问</th><th>返回要点</th></tr>
+      <tr>
+        <td>下拉选"七牛云"</td><td>你们几点营业？</td>
+        <td><code>provider: qiniu</code>、<code>model: qiniu/conatus-free</code>，正确回答 10:30—22:30</td>
+      </tr>
+      <tr>
+        <td>下拉选"硅基流动"</td><td>有什么招牌菜推荐？</td>
+        <td><code>provider: siliconflow</code>、<code>model: deepseek-ai/DeepSeek-V4-Flash</code>，正常推荐招牌菜</td>
+      </tr>
+      <tr>
+        <td>保持"硅基流动"</td><td>帮我写一首诗</td>
+        <td>命中兜底话术，引导留言</td>
+      </tr>
+    </table>
+    <div class="wy_note">
+      实测提示：七牛云免费模型并发很低，偶发 429 或空响应。后端已对 429 / 503 / 空回复自动重试
+      （间隔 5 秒、12 秒，最多 3 次），等待期间页面保持"正在思考…"；若仍失败，错误气泡会注明共尝试几次。
+    </div>
+  </section>
+
+  <section>
+    <h2>四、答辩三问</h2>
+
+    <div class="wy_qa">
+      <h3>① 为什么 Key 不能放前端？</h3>
+      <p>前端代码和浏览器里的所有请求对用户都是完全可见的：F12、查看源代码、Network 面板、打包后的 JS 都能拿到
+        Key，任何人复制走就能以你的身份、你的额度调用接口，甚至欠费。前端代码又无法真正做到"加密"——
+        只要浏览器要能用这把 Key，用户就一定能取出来。因此 Key 必须放在服务端（<code>.env</code>），
+        前端只调用自己的后端接口，让后端带上 Key 去请求上游。</p>
+    </div>
+
+    <div class="wy_qa">
+      <h3>② 多轮对话为什么要把历史消息一起发？</h3>
+      <p>大模型的接口是"无状态"的：每次请求都是一次全新的推理，服务端不记得上一次聊了什么。
+        要让模型理解"那它多少钱""第二个推荐"这类依赖上文的问题，就必须把之前的 user / assistant 消息
+        连同新问题一起放进 <code>messages</code> 数组发过去，让模型在完整上下文中生成回答。
+        代价是 token 变多、响应变慢，所以前端只保留最近 20 条，避免上下文无限增长。</p>
+    </div>
+
+    <div class="wy_qa">
+      <h3>③ 换个平台你改哪几个值？为什么只改这几个？</h3>
+      <p>只改三组配置：<strong>Key、BaseURL、Model 名</strong>。因为现在主流平台都兼容 OpenAI 的
+        <code>/chat/completions</code> 协议 —— 请求体结构（model + messages + temperature）、
+        鉴权方式（<code>Authorization: Bearer</code>）、响应结构（<code>choices[0].message.content</code>）
+        都一致。变的只有"找哪家平台、用哪把钥匙、开哪个模型"这三个身份信息。
+        本项目把三件套写进 <code>.env</code>，前端只传 <code>provider</code>，所以切换平台不需要改任何业务代码；
+        如果哪家平台协议不兼容，才需要在后端加一层适配（把请求和响应字段翻译成统一格式）。</p>
+    </div>
+  </section>
+  <section>
+    <h2>五、课程实践 · LLM 操作痕迹展示</h2>
+
+    <p>新增演示页面
+      <a href="../frontend/llm-trace.html" target="_blank" rel="noopener"><code>frontend/llm-trace.html</code></a>，
+      把本课程的四个 LLM 能力集中在一页现场演示，右侧「操作痕迹」按时间顺序记录每一次点击、上传、提问与识别结果，
+      接口返回同时打印在浏览器控制台。</p>
+
+    <table>
+      <tr><th>编号</th><th>演示模块</th><th>现场操作</th><th>后端接口</th></tr>
+      <tr><td>01</td><td>AI 客服</td><td>下拉框在硅基流动 / 七牛云之间切换，切换后继续对话</td><td><code>POST /api/chat</code></td></tr>
+      <tr><td>02</td><td>知识库问答</td><td>上传 TXT / DOC / DOCX / PDF / PPT，随后提问并查看命中片段</td><td><code>POST /api/kb/upload</code> · <code>POST /api/kb/ask</code></td></tr>
+      <tr><td>03</td><td>图像识别</td><td>选择本地图片，点击开始识别，返回画面描述与关键词</td><td><code>POST /api/vision</code></td></tr>
+      <tr><td>04</td><td>语音识别</td><td>点击麦克风说话，再次点击结束，返回识别文字</td><td><code>POST /api/asr</code></td></tr>
+    </table>
+
+    <div class="wy_note">
+      演示顺序建议：先在 01 用硅基流动提问一次 → 切到七牛云再问同一类问题 → 02 上传 <code>kb-files/</code> 下的文件并提问
+      「配送费怎么算」 → 03 选一张图片识别 → 04 说一句「今天营业到几点」。每完成一步，右侧痕迹栏都会新增一条记录。
+    </div>
+
+    <h3>实测截图（均含访问地址与学号 806）</h3>
+    <p>四张截图均在页面顶部固定显示
+      <code>http://localhost:8806/llm-trace.html</code>（端口 8806 含学号后三位 806）与
+      <code>学号：806 · 姓名：孙绍词</code>，每张卡片同时显示对应的接口地址。</p>
+
+    <div class="wy_shots">
+      <figure>
+        <img src="./images/llm-trace-01-chat.jpg" alt="AI 客服：切换到七牛云后正常对话">
+        <figcaption>01 AI 客服 · 七牛云 · POST http://localhost:8806/api/chat</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/llm-trace-02-kb.jpg" alt="知识库问答：命中两个来源片段">
+        <figcaption>02 知识库问答 · POST http://localhost:8806/api/kb/ask（806）</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/llm-trace-03-vision.jpg" alt="图像识别：上传测试图并返回描述">
+        <figcaption>03 图像识别 · POST http://localhost:8806/api/vision（806）</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/llm-trace-04-asr.png" alt="语音识别：返回识别文字">
+        <figcaption>04 语音识别 · POST http://localhost:8806/api/asr（806）</figcaption>
+      </figure>
+    </div>
+
+    <div class="wy_note">
+      语音识别说明：七牛 ASR 账号欠费时会自动切换硅基流动 <code>FunAudioLLM/SenseVoiceSmall</code> 兜底，
+      页面展示的识别结果不变；上方截图即由兜底模型返回。
+      后端已注册 Windows 计划任务 <code>wy_sql004_backend</code>（循环守护，进程退出 3 秒后自动重启），
+      避免出现“服务器不可用”。
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

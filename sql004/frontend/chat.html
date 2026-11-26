@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙绍词 | 学号：806 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash
+  功能：中华美食街在线客服页，前端调用后端 /api/chat，并支持在硅基流动 / 七牛云之间切换
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中华美食街 · 在线客服 · 孙绍词</title>
+  <link rel="stylesheet" href="./css/chat.css">
+</head>
+<body>
+  <main class="wy_wrap">
+    <header class="wy_head">
+      <p class="wy_eyebrow">ONLINE SERVICE · 806</p>
+      <h1 class="wy_title">中华美食街 · 在线客服</h1>
+      <p class="wy_desc">只答营业时间、招牌菜、配送范围；其他问题会礼貌引导留言。支持文字或语音提问，请求经后端接口 <code class="wy_code">POST /api/chat</code> 代理转发，可在下方切换 AI 平台。</p>
+    </header>
+
+    <section class="wy_api">
+      <span class="wy_api_tag">后端接口</span>
+      <a class="wy_api_link" id="wy_api_link" href="/api/chat" target="_blank" rel="noopener">/api/chat</a>
+      <span class="wy_api_method">POST</span>
+      <label class="wy_api_tag" for="wy_provider">AI 平台</label>
+      <select class="wy_provider" id="wy_provider">
+        <option value="siliconflow">硅基流动</option>
+        <option value="qiniu">七牛云</option>
+      </select>
+      <button class="wy_clear" id="wy_clear" type="button">清空对话</button>
+    </section>
+
+    <section class="wy_chat" aria-label="客服窗口">
+      <div class="wy_messages" id="wy_messages" aria-live="polite">
+        <div class="wy_row wy_row--ai">
+          <div class="wy_bubble wy_bubble--ai">您好，我是中华美食街客服小食。可以问我营业时间、招牌菜或配送范围，其他问题可以留言哦～</div>
+        </div>
+      </div>
+
+      <form class="wy_form" id="wy_form">
+        <textarea class="wy_input" id="wy_input" rows="2" maxlength="2000" placeholder="输入你的问题，Enter 发送，Shift + Enter 换行"></textarea>
+        <button class="wy_mic" id="wy_mic" type="button" title="点击开始语音输入" aria-label="语音输入">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+            <path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path>
+            <line x1="12" y1="17.5" x2="12" y2="21"></line>
+            <line x1="8.5" y1="21" x2="15.5" y2="21"></line>
+          </svg>
+        </button>
+        <button class="wy_send" id="wy_send" type="submit">发送</button>
+      </form>
+      <p class="wy_tip" id="wy_tip">当前平台：硅基流动 · 回复由 AI 生成，仅供参考。</p>
+    </section>
+
+    <footer class="wy_footer">
+      <a class="wy_link" href="./index.html">← 返回首页</a>
+    </footer>
+  </main>
+
+  <script src="./js/chat.js"></script>
+</body>
+</html>

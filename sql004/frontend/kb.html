@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 姓名：孙绍词 | 学号：806 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash -->
+  <title>知识库问答（RAG） · 孙绍词</title>
+  <link rel="stylesheet" href="./css/kb.css">
+</head>
+<body>
+  <header class="wy_header">
+    <a class="wy_back" href="./index.html">← 返回首页</a>
+    <h1 class="wy_title">知识库问答（RAG）</h1>
+    <p class="wy_desc">上传 PDF / TXT / DOC / DOCX / PPT / PPTX 文件，后端解析切片入库；提问时先检索相关知识片段，再给出回答，并展示命中来源。</p>
+  </header>
+
+  <main class="wy_main">
+    <section class="wy_api">
+      <span class="wy_api_label">后端接口</span>
+      <a class="wy_api_link" id="wy_api_upload" href="/api/kb/upload" target="_blank">POST /api/kb/upload</a>
+      <a class="wy_api_link" id="wy_api_docs" href="/api/kb/docs" target="_blank">GET /api/kb/docs</a>
+      <a class="wy_api_link" id="wy_api_ask" href="/api/kb/ask" target="_blank">POST /api/kb/ask</a>
+      <span class="wy_status" id="wy_status">准备就绪</span>
+    </section>
+
+    <div class="wy_grid">
+      <section class="wy_panel">
+        <h2 class="wy_panel_title">知识库文件</h2>
+        <label class="wy_drop" id="wy_drop">
+          <input type="file" id="wy_file" accept=".txt,.md,.doc,.docx,.pdf,.ppt,.pptx" multiple hidden>
+          <strong class="wy_drop_main">点击选择文件，或拖拽到此处上传</strong>
+          <span class="wy_drop_sub">支持 txt / md / doc / docx / pdf / ppt / pptx，单个文件不超过 10MB</span>
+        </label>
+        <ul class="wy_docs" id="wy_docs"></ul>
+        <p class="wy_summary" id="wy_summary">正在读取文档列表…</p>
+      </section>
+
+      <section class="wy_panel">
+        <h2 class="wy_panel_title">知识库问答</h2>
+        <div class="wy_ask_box">
+          <textarea class="wy_question" id="wy_question" rows="3" maxlength="300" placeholder="例如：你们每天几点营业？配送费怎么算？红烧牛肉面多少钱？"></textarea>
+          <button class="wy_ask_btn" id="wy_ask" type="button">提问</button>
+        </div>
+        <div class="wy_answer" id="wy_answer">回答会显示在这里；只依据已上传的知识库内容作答。</div>
+        <div class="wy_sources" id="wy_sources"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="./js/kb.js"></script>
+</body>
+</html>

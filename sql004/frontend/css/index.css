@@ -1,0 +1,225 @@
+/*
+  姓名：孙绍词 | 学号：806 | 时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+  功能：首页样式，深色星空底 + 毛玻璃卡片 + 卡片导航
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --wy_bg: #070b18;
+  --wy_text: #e8eefc;
+  --wy_muted: #93a3c4;
+  --wy_accent: #5eead4;
+  --wy_accent2: #818cf8;
+  --wy_line: rgba(148, 163, 184, 0.18);
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 0%, #14224a 0%, var(--wy_bg) 55%, #04060f 100%);
+  color: var(--wy_text);
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* canvas 背景 */
+#wy_canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.wy_main {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 72px 24px 56px;
+}
+
+/* 头部 */
+.wy_header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.wy_eyebrow {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--wy_accent);
+  margin-bottom: 18px;
+}
+
+.wy_title {
+  font-size: 46px;
+  line-height: 1.25;
+  letter-spacing: 2px;
+  background: linear-gradient(120deg, #ffffff 15%, #9ee8ff 55%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wy_subtitle {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--wy_muted);
+  letter-spacing: 1px;
+}
+
+/* 信息栏 */
+.wy_meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.wy_meta_item {
+  min-width: 132px;
+  padding: 14px 18px;
+  border: 1px solid var(--wy_line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(8px);
+}
+
+.wy_meta_item dt {
+  font-size: 12px;
+  color: var(--wy_muted);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.wy_meta_item dd {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* 导航区 */
+.wy_nav_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--wy_line);
+}
+
+.wy_nav_head h2 {
+  font-size: 18px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.wy_nav_count {
+  font-size: 12px;
+  color: var(--wy_muted);
+  letter-spacing: 1px;
+}
+
+.wy_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.wy_card {
+  position: relative;
+  display: block;
+  padding: 24px 22px;
+  border: 1px solid var(--wy_line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(10px);
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wy_card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 18px;
+  background: linear-gradient(130deg, rgba(94, 234, 212, 0.35), rgba(129, 140, 248, 0.35));
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: -1;
+}
+
+.wy_card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(94, 234, 212, 0.45);
+  box-shadow: 0 18px 40px rgba(3, 8, 24, 0.6);
+}
+
+.wy_card:hover::after {
+  opacity: 0.16;
+}
+
+.wy_card_no {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--wy_accent);
+}
+
+.wy_card_title {
+  margin-top: 10px;
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+
+.wy_card_desc {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--wy_muted);
+}
+
+.wy_card_go {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--wy_accent2);
+  letter-spacing: 1px;
+}
+
+/* 页脚 */
+.wy_footer {
+  margin-top: 56px;
+  padding-top: 22px;
+  border-top: 1px solid var(--wy_line);
+  text-align: center;
+  font-size: 12px;
+  color: var(--wy_muted);
+  line-height: 2;
+}
+
+.wy_footer_hint {
+  letter-spacing: 1px;
+}
+
+@media (max-width: 640px) {
+  .wy_main {
+    padding: 48px 18px 40px;
+  }
+
+  .wy_title {
+    font-size: 32px;
+  }
+
+  .wy_meta_item {
+    min-width: calc(50% - 8px);
+  }
+}

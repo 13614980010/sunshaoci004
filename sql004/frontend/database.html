@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙绍词 | 学号：806 | 时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+  功能：数据库连接测试页，输入用户名与密码后尝试连接 MySQL，成功与失败均有提示
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接测试 · 孙绍词</title>
+  <link rel="stylesheet" href="./css/database.css">
+</head>
+<body>
+  <main class="wy_wrap">
+    <header class="wy_head">
+      <p class="wy_eyebrow">DATABASE CONNECT</p>
+      <h1 class="wy_title">数据库连接测试</h1>
+      <p class="wy_desc">输入 MySQL 用户名与密码，验证是否能够成功连接数据库。</p>
+    </header>
+
+    <section class="wy_panel">
+      <form class="wy_form" id="wy_form" novalidate>
+        <div class="wy_field">
+          <label class="wy_label" for="wy_user">用户名</label>
+          <input class="wy_input" id="wy_user" name="username" type="text" value="root" autocomplete="username" placeholder="请输入数据库用户名">
+        </div>
+
+        <div class="wy_field">
+          <label class="wy_label" for="wy_pass">密码</label>
+          <input class="wy_input" id="wy_pass" name="password" type="password" value="L413137648" autocomplete="current-password" placeholder="请输入数据库密码">
+        </div>
+
+        <button class="wy_btn" id="wy_submit" type="submit">测试连接</button>
+      </form>
+
+      <div class="wy_result" id="wy_result" role="status" aria-live="polite" hidden></div>
+
+      <p class="wy_tip">默认值与本机 MySQL 的 root 账号一致，可直接点击测试；如修改过密码，请填写实际密码。连接信息不会保存在页面中。</p>
+    </section>
+
+    <footer class="wy_footer">
+      <a class="wy_link" href="./index.html">← 返回首页</a>
+    </footer>
+  </main>
+
+  <script src="./js/database.js"></script>
+</body>
+</html>

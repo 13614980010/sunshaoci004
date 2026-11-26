@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<!--
+  作者：孙绍词
+  建立时间：2026-11-26
+  使用模型：DeepSeek-V4.1-Flash
+  功能名称：校园美食街 · Supabase 云端数据卡片
+  功能简介：用 Supabase 自动生成的 REST 接口读取 shops / dishes / reviews 三张表，
+            按商家聚合成卡片，展示评分、菜品与同学评价；本页为 Supabase 课堂练习，
+            按课程要求使用 fetch 跨域取数（属于 AGENTS.md 中静态页规则的课程特例）。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校园美食街 · Supabase 实时数据</title>
+<style>
+  :root{
+    --ssc_bg:#f6f7f9; --ssc_card:#ffffff; --ssc_ink:#1f2329; --ssc_muted:#6b7280;
+    --ssc_brand:#e8542f; --ssc_brand_soft:#fdece7; --ssc_line:#eceef2; --ssc_ok:#16a34a; --ssc_err:#dc2626;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--ssc_bg);color:var(--ssc_ink);line-height:1.6}
+  .ssc_hero{background:linear-gradient(120deg,#e8542f,#f59e0b);color:#fff;padding:36px 20px 30px}
+  .ssc_wrap{max-width:1080px;margin:0 auto}
+  .ssc_hero h1{font-size:26px;letter-spacing:1px}
+  .ssc_hero p{margin-top:6px;opacity:.92;font-size:14px}
+  .ssc_status{max-width:1080px;margin:16px auto 0;padding:0 20px;font-size:13px;color:var(--ssc_muted)}
+  .ssc_status.ssc_ok{color:var(--ssc_ok)}
+  .ssc_status.ssc_error{color:var(--ssc_err)}
+  .ssc_grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;padding:20px;max-width:1120px;margin:0 auto}
+  .ssc_card{background:var(--ssc_card);border:1px solid var(--ssc_line);border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(20,24,31,.04);display:flex;flex-direction:column;gap:12px}
+  .ssc_card_title{font-size:18px;display:flex;align-items:center;gap:8px}
+  .ssc_tag{font-size:12px;background:var(--ssc_brand_soft);color:var(--ssc_brand);padding:2px 8px;border-radius:999px;font-weight:400}
+  .ssc_score{margin-left:auto;color:#f59e0b;font-weight:700;font-size:15px}
+  .ssc_meta{font-size:13px;color:var(--ssc_muted)}
+  .ssc_block_title{font-size:13px;color:var(--ssc_muted);border-top:1px dashed var(--ssc_line);padding-top:10px}
+  .ssc_list{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .ssc_item{font-size:13.5px;display:flex;gap:8px;align-items:flex-start}
+  .ssc_dish_name{color:var(--ssc_ink)}
+  .ssc_price{color:var(--ssc_brand);font-weight:600;margin-left:auto;white-space:nowrap}
+  .ssc_spicy{font-size:11px;color:#dc2626;border:1px solid #fecaca;border-radius:4px;padding:0 4px}
+  .ssc_review{background:#fafbfc;border-radius:8px;padding:8px 10px;font-size:13px;color:#374151}
+  .ssc_review_meta{color:var(--ssc_muted);font-size:12px}
+  .ssc_empty{color:var(--ssc_muted);font-size:13px}
+  .ssc_hint{max-width:1080px;margin:24px auto;padding:18px 20px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;font-size:14px;color:#9a3412}
+  .ssc_hint code{background:#ffedd5;padding:1px 5px;border-radius:4px}
+  .ssc_footer{text-align:center;color:var(--ssc_muted);font-size:12px;padding:26px 0 40px}
+</style>
+</head>
+<body>
+<header class="ssc_hero">
+  <div class="ssc_wrap">
+    <h1>校园美食街 · 云端数据</h1>
+    <p>数据来自 Supabase REST 接口（shops / dishes / reviews 三表联查）</p>
+  </div>
+</header>
+
+<div class="ssc_status" id="ssc_status">正在连接 Supabase…</div>
+
+<div class="ssc_hint" id="ssc_hint" hidden>
+  还没有填 anon key：打开 <code>supabase-demo.html</code>，把顶部的
+  <code>ssc_key</code> 换成 Supabase 控制台 → Project Settings → API 里的 <code>anon public</code> 密钥，刷新即可。
+</div>
+
+<main class="ssc_grid" id="ssc_grid"></main>
+<footer class="ssc_footer">高级网页设计 · Supabase MCP 课堂练习</footer>
+
+<script>
+  /**
+   * 作者：孙绍词
+   * 建立时间：2026-11-26
+   * 使用模型：DeepSeek-V4.1-Flash
+   * 变量名称：ssc_url / ssc_key
+   * 功能简介：Supabase 项目地址与 anon public key；key 只用于匿名只读查询，
+   *           表上已开启 RLS，匿名角色仅能 select。
+   */
+  var ssc_url = 'https://zcshsugayqpmlivfivut.supabase.co';
+  var ssc_key = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpjc2hzdWdheXFwbWxpdmZpdnV0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NjUzNzksImV4cCI6MjExMTI0MTM3OX0.eRwMdGMgNkw-0qehl-8mpxFXQuEcj00zeiKN00uKOak';
+
+  var ssc_statusEl = document.getElementById('ssc_status');
+  var ssc_gridEl = document.getElementById('ssc_grid');
+  var ssc_hintEl = document.getElementById('ssc_hint');
+
+  /**
+   * 作者：孙绍词
+   * 建立时间：2026-11-26
+   * 使用模型：DeepSeek-V4.1-Flash
+   * 函数名称：ssc_setStatus
+   * 功能简介：更新页面顶部状态条文字，并通过 ssc_ok / ssc_error 类切换成功或失败配色
+   */
+  function ssc_setStatus(ssc_text, ssc_type) {
+    ssc_statusEl.textContent = ssc_text;
+    ssc_statusEl.className = 'ssc_status' + (ssc_type ? ' ssc_' + ssc_type : '');
+  }
+
+  /**
+   * 作者：孙绍词
+   * 建立时间：2026-11-26
+   * 使用模型：DeepSeek-V4.1-Flash
+   * 函数名称：ssc_api
+   * 功能简介：请求 Supabase REST 接口，自动附带 apikey 与 Bearer 头，
+   *           非 2xx 时抛出带状态码与响应片段的错误，便于状态条展示
+   */
+  async function ssc_api(ssc_path) {
+    var ssc_res = await fetch(ssc_url + '/rest/v1/' + ssc_path, {
+      headers: {
+        apikey: ssc_key,
+        Authorization: 'Bearer ' + ssc_key
+      }
+    });
+    if (!ssc_res.ok) {
+      var ssc_body = await ssc_res.text();
+      throw new Error('HTTP ' + ssc_res.status + '：' + ssc_body.slice(0, 120));
+    }
+    return ssc_res.json();
+  }
+
+  /**
+   * 作者：孙绍词
+   * 建立时间：2026-11-26
+   * 使用模型：DeepSeek-V4.1-Flash
+   * 函数名称：ssc_makeEl
+   * 功能简介：创建元素的小工具，统一设置 class 与文本，减少重复的 DOM 代码
+   */
+  function ssc_makeEl(ssc_tag, ssc_className, ssc_text) {
+    var ssc_node = document.createElement(ssc_tag);
+    if (ssc_className) { ssc_node.className = ssc_className; }
+    if (ssc_text !== undefined) { ssc_node.textContent = ssc_text; }
+    return ssc_node;
+  }
+
+  /**
+   * 作者：孙绍词
+   * 建立时间：2026-11-26
+   * 使用模型：DeepSeek-V4.1-Flash
+   * 函数名称：ssc_render
+   * 功能简介：把三张表的数组按 shop_id 聚合，逐家生成卡片：标题与评分、
+   *           位置时间、菜品列表（辣度标记与价格）、最近两条评价，最后挂到网格容器
+   */
+  function ssc_render(ssc_shops, ssc_dishes, ssc_reviews) {
+    ssc_gridEl.innerHTML = '';
+    ssc_shops.forEach(function (ssc_shop) {
+      var ssc_card = ssc_makeEl('article', 'ssc_card');
+
+      var ssc_title = ssc_makeEl('h2', 'ssc_card_title');
+      ssc_title.appendChild(ssc_makeEl('span', '', ssc_shop.name));
+      ssc_title.appendChild(ssc_makeEl('span', 'ssc_tag', ssc_shop.category || '美食'));
+      ssc_title.appendChild(ssc_makeEl('span', 'ssc_score', '★ ' + Number(ssc_shop.rating || 0).toFixed(1)));
+      ssc_card.appendChild(ssc_title);
+
+      ssc_card.appendChild(ssc_makeEl('div', 'ssc_meta', (ssc_shop.location || '') + '　' + (ssc_shop.open_time || '')));
+      if (ssc_shop.phone) { ssc_card.appendChild(ssc_makeEl('div', 'ssc_meta', '电话：' + ssc_shop.phone)); }
+
+      var ssc_shopDishes = ssc_dishes.filter(function (ssc_d) { return ssc_d.shop_id === ssc_shop.id; });
+      ssc_card.appendChild(ssc_makeEl('div', 'ssc_block_title', '招牌菜品（' + ssc_shopDishes.length + '）'));
+      if (ssc_shopDishes.length) {
+        var ssc_ul = ssc_makeEl('ul', 'ssc_list');
+        ssc_shopDishes.forEach(function (ssc_d) {
+          var ssc_li = ssc_makeEl('li', 'ssc_item');
+          ssc_li.appendChild(ssc_makeEl('span', 'ssc_dish_name', ssc_d.name));
+          if (ssc_d.spicy) { ssc_li.appendChild(ssc_makeEl('span', 'ssc_spicy', '辣')); }
+          ssc_li.appendChild(ssc_makeEl('span', 'ssc_price', '¥' + Number(ssc_d.price).toFixed(2)));
+          ssc_ul.appendChild(ssc_li);
+        });
+        ssc_card.appendChild(ssc_ul);
+      } else {
+        ssc_card.appendChild(ssc_makeEl('div', 'ssc_empty', '暂无菜品'));
+      }
+
+      var ssc_shopReviews = ssc_reviews.filter(function (ssc_r) { return ssc_r.shop_id === ssc_shop.id; });
+      ssc_card.appendChild(ssc_makeEl('div', 'ssc_block_title', '同学评价（' + ssc_shopReviews.length + '）'));
+      if (ssc_shopReviews.length) {
+        ssc_shopReviews.slice(0, 2).forEach(function (ssc_r) {
+          var ssc_box = ssc_makeEl('div', 'ssc_review');
+          ssc_box.appendChild(ssc_makeEl('span', 'ssc_review_meta', ssc_r.user_name + '　' + '★'.repeat(ssc_r.rating)));
+          ssc_box.appendChild(ssc_makeEl('div', '', ssc_r.content || ''));
+          ssc_card.appendChild(ssc_box);
+        });
+      } else {
+        ssc_card.appendChild(ssc_makeEl('div', 'ssc_empty', '还没有评价'));
+      }
+
+      ssc_gridEl.appendChild(ssc_card);
+    });
+  }
+
+  /**
+   * 作者：孙绍词
+   * 建立时间：2026-11-26
+   * 使用模型：DeepSeek-V4.1-Flash
+   * 函数名称：ssc_boot
+   * 功能简介：页面入口——检查 key 是否已配置；并发请求三张表，
+   *           成功后渲染卡片并显示行数统计，失败则把错误写进状态条
+   */
+  async function ssc_boot() {
+    if (ssc_key.indexOf('PASTE') === 0) {
+      ssc_hintEl.hidden = false;
+      ssc_setStatus('未配置 anon key，暂不请求接口', 'error');
+      return;
+    }
+    try {
+      var ssc_result = await Promise.all([
+        ssc_api('shops?select=*&order=rating.desc'),
+        ssc_api('dishes?select=*'),
+        ssc_api('reviews?select=*')
+      ]);
+      ssc_render(ssc_result[0], ssc_result[1], ssc_result[2]);
+      ssc_setStatus('连接成功：商家 ' + ssc_result[0].length + ' 家 / 菜品 ' + ssc_result[1].length + ' 道 / 评价 ' + ssc_result[2].length + ' 条', 'ok');
+    } catch (ssc_err) {
+      ssc_setStatus('请求失败：' + ssc_err.message, 'error');
+    }
+  }
+
+  ssc_boot();
+</script>
+</body>
+</html>
