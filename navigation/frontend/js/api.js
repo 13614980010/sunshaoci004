@@ -50,6 +50,19 @@ window.sscApi = (function sscApiFactory() {
     return usable.length ? `?${usable.map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&')}` : '';
   };
 
+  /**
+   * 真实接口不可用时，尝试用静态快照应答（data/ssc-demo.json）。
+   * 返回 { data } 表示快照命中，{ error } 表示快照也给不出结果，null 表示没有快照能力。
+   */
+  async function sscTryDemo(path, method) {
+    if (!window.sscDemo) return null;
+    try {
+      return { data: await window.sscDemo.resolve(path, method) };
+    } catch (demoErr) {
+      return { error: demoErr };
+    }
+  }
+
   async function sscRequest(path, options) {
     const opt = options || {};
     const init = { method: opt.method || 'GET', headers: {} };
@@ -63,11 +76,26 @@ window.sscApi = (function sscApiFactory() {
     // 课程要求：请求与响应都要能在浏览器控制台里核对
     console.log(`[API] ${init.method} ${path}`, opt.body === undefined ? '' : opt.body);
 
+    const sscDemoReply = async (reason) => {
+      const demo = await sscTryDemo(path, init.method);
+      if (demo && demo.data !== undefined) {
+        console.log(`[API] ${init.method} ${path} → 静态快照（${reason}）`, demo.data);
+        return demo.data;
+      }
+      if (demo && demo.error) {
+        console.error(`[API] ${init.method} ${path} 静态快照也无法应答`, demo.error.message);
+        throw new SscApiError(0, demo.error.message);
+      }
+      return undefined;
+    };
+
     let res;
     try {
       res = await fetch(path, init);
     } catch (err) {
       console.error(`[API] ${init.method} ${path} 网络失败`, err);
+      const sscDemoData = await sscDemoReply('网络失败');
+      if (sscDemoData !== undefined) return sscDemoData;
       throw new SscApiError(0, '网络连接失败，请确认已启动后端服务（npm start / node backend/app.js）');
     }
 
@@ -76,10 +104,12 @@ window.sscApi = (function sscApiFactory() {
       payload = await res.json();
     } catch (err) {
       // 返回的不是 JSON：说明这个地址上没有后端，只有静态文件（常见于双击 html、
-      // 用静态预览或在线托管打开）。给出可操作的原因，而不是一句"服务器返回异常"。
+      // 用静态预览或在线托管打开）。先尝试静态快照，没有快照再给出可操作的原因。
       const api = path.split('?')[0];
       const here = location.origin && location.protocol.startsWith('http') ? location.origin : 'http://localhost:8806';
       console.error(`[API] ${init.method} ${path} 返回的不是 JSON（HTTP ${res.status}）`);
+      const sscDemoData = await sscDemoReply(`HTTP ${res.status}`);
+      if (sscDemoData !== undefined) return sscDemoData;
       throw new SscApiError(
         res.status,
         `接口 ${api} 返回 HTTP ${res.status}：这个地址没有后端服务，只有静态文件。` +

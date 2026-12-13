@@ -205,3 +205,16 @@ https://gitee.com/sun-shaoci/advanced-web-design
 ```
 好，把报告改成 Express + MySQL 这套
 ```
+
+---
+
+## 条目 13
+
+- **时间**：2026-12-13 21:36
+- **大模型**：DeepSeek-V4.1-Flash
+
+**提示词全文**
+
+```
+我想要一个长期稳定的，即使不开启后端，前端也有内容的链接
+```

@@ -1352,6 +1352,19 @@ body.ssc-reduce-motion *::after {
   white-space: nowrap;
 }
 
+/* 静态演示模式：有快照数据只是没有后端，用中性绿而不是告警红 */
+.ssc-offline--demo {
+  background: #eef4f1;
+  border-bottom-color: rgba(47, 106, 91, 0.3);
+  color: #2f4a42;
+}
+
+.ssc-offline--demo .ssc-offline__why { color: #3d6357; }
+
+.ssc-offline--demo .ssc-offline__how { color: #2f4a42; opacity: 0.92; }
+
+.ssc-offline--demo code { background: rgba(47, 106, 91, 0.13); }
+
 /* ---------------- 9. 后台数据库结构页 ---------------- */
 /* 左侧表清单 + 右侧字段 / 索引 / DDL，只在后台使用 */
 .ssc-db {

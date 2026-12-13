@@ -170,22 +170,50 @@ window.sscCommon = (function sscCommonFactory() {
     document.body.insertBefore(bar, document.body.firstChild);
   }
 
+  /* 静态演示模式：没有后端，但本地快照可用。用中性配色，不作告警处理。 */
+  function sscDemoBanner(meta) {
+    if (document.getElementById('sscOfflineBar')) return;
+    const counts = meta.counts || {};
+    const bar = document.createElement('div');
+    bar.id = 'sscOfflineBar';
+    bar.className = 'ssc-offline ssc-offline--demo';
+    bar.setAttribute('role', 'status');
+    bar.innerHTML =
+      '<strong>静态演示版 · 数据来自只读快照</strong>' +
+      `<span class="ssc-offline__why">${sscNumber(counts.places)} 个地点、${sscNumber(counts.categories)} 个分类、${sscNumber(counts.comments)} 条评论，导出于 ${sscEsc(sscDate(meta.generatedAt))}。</span>` +
+      '<span class="ssc-offline__how">浏览、分类筛选、搜索、详情都能看；登录、收藏、评论、AI 行程要写数据库，需在 backend 目录执行 ' +
+      '<code>npm start</code> 后访问 <code>http://localhost:8806</code>。</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+
   async function sscCheckBackend() {
     if (location.protocol === 'file:') {
       sscOfflineBanner('当前页面以 file:// 方式打开，浏览器会拦截全部接口请求。');
       return;
     }
+    let alive = false;
     try {
       const res = await fetch('/api/health', { cache: 'no-store' });
-      if (!res.ok) {
-        sscOfflineBanner(`访问 /api/health 返回 HTTP ${res.status}，这个地址上没有后端。`);
-        return;
+      if (res.ok) {
+        const data = await res.json();
+        alive = data.code === 0;
       }
-      const data = await res.json();
-      if (data.code !== 0) sscOfflineBanner('后端健康检查返回了异常状态。');
     } catch (err) {
-      sscOfflineBanner('访问 /api/health 失败，后端服务没有运行。');
+      alive = false;
     }
+    if (alive) return;
+
+    // 没有后端：有静态快照就按"演示模式"提示，没有才报错
+    if (window.sscDemo) {
+      try {
+        const snap = await window.sscDemo.load();
+        sscDemoBanner(snap.meta || {});
+        return;
+      } catch (err) {
+        console.error('[DEMO] 静态快照不可用', err.message);
+      }
+    }
+    sscOfflineBanner('访问 /api/health 失败，后端服务没有运行。');
   }
 
   /* ---------------- 页面初始化 ---------------- */
