@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="漫行 City Guide 登录页：用户名密码登录，图形验证码校验，登录成功后 token 保存在 localStorage，刷新后仍保持登录状态。">
+  <title>登录 · 漫行 City Guide</title>
+  <!--
+    姓名：孙绍词 | 学号：24001010806 | 时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+    页面：登录页 login.html（表单校验 + 图形验证码 + token 登录态保持）
+  -->
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/ssc.css">
+</head>
+<body class="ssc-body" data-page="login">
+  <div class="ssc-shell">
+    <header class="ssc-header" id="sscHeader">
+      <div class="ssc-header__inner">
+        <a class="ssc-brand" href="index.html">
+          <span class="ssc-brand__mark">漫</span>
+          <span class="ssc-brand__text"><strong>漫行</strong><small>CITY GUIDE</small></span>
+        </a>
+        <button class="ssc-back" data-back="index.html" aria-label="返回首页">
+          <svg class="ssc-icon"><use href="images/icons.svg#icon-back"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="ssc-main">
+      <section class="ssc-auth">
+        <div class="ssc-auth__head">
+          <span class="ssc-eyebrow"><i></i>WELCOME BACK</span>
+          <h1>回来继续你的<br>漫行清单</h1>
+          <p>登录后可以收藏去处、发表评论，还能保存 AI 生成的行程。</p>
+        </div>
+
+        <form class="ssc-form" id="sscLoginForm" novalidate>
+          <div class="ssc-field">
+            <label class="ssc-field__label" for="sscUsername">用户名 <em>*</em></label>
+            <div class="ssc-field__box" id="sscUsernameBox">
+              <svg class="ssc-icon"><use href="images/icons.svg#icon-user"></use></svg>
+              <input type="text" id="sscUsername" name="username" placeholder="字母开头，3-20 位" autocomplete="username" required>
+            </div>
+            <span class="ssc-field__err" id="sscUsernameErr"></span>
+          </div>
+
+          <div class="ssc-field">
+            <label class="ssc-field__label" for="sscPassword">
+              密码 <em>*</em>
+              <a href="about.html#help" style="color:var(--ssc-muted)">忘记密码？</a>
+            </label>
+            <div class="ssc-field__box" id="sscPasswordBox">
+              <svg class="ssc-icon"><use href="images/icons.svg#icon-lock"></use></svg>
+              <input type="password" id="sscPassword" name="password" placeholder="6-20 位，含字母与数字" autocomplete="current-password" required>
+              <button type="button" id="sscTogglePw" aria-label="显示密码">
+                <svg class="ssc-icon" style="width:16px;height:16px"><use href="images/icons.svg#icon-eye"></use></svg>
+              </button>
+            </div>
+            <span class="ssc-field__err" id="sscPasswordErr"></span>
+          </div>
+
+          <div class="ssc-field">
+            <label class="ssc-field__label" for="sscCaptcha">
+              图形验证码 <em>*</em>
+              <button type="button" id="sscRefreshCaptcha" style="color:var(--ssc-forest-soft);font-size:11px">看不清，换一张</button>
+            </label>
+            <div class="ssc-captcha">
+              <div class="ssc-field__box" style="flex:1" id="sscCaptchaBox">
+                <svg class="ssc-icon"><use href="images/icons.svg#icon-check"></use></svg>
+                <input type="text" id="sscCaptcha" name="captchaCode" placeholder="4 位字符，不区分大小写" maxlength="4" autocomplete="off" required>
+              </div>
+              <button class="ssc-captcha__box" id="sscCaptchaImg" type="button" aria-label="点击刷新验证码"></button>
+            </div>
+            <span class="ssc-field__err" id="sscCaptchaErr"></span>
+          </div>
+
+          <div class="ssc-auth__extra">
+            <label class="ssc-check"><input type="checkbox" id="sscRemember" checked>记住我的登录状态</label>
+            <span id="sscCryptTip">密码使用 scrypt 加盐哈希存储</span>
+          </div>
+
+          <button class="ssc-btn ssc-btn--block" type="submit" id="sscSubmit">登录</button>
+        </form>
+
+        <p class="ssc-auth__switch">还没有账号？<a href="register.html">注册一个</a></p>
+
+        <div class="ssc-auth__hint">
+          <b>演示账号</b>：普通用户 <b>linxiaoman / 123456</b>，管理员 <b>admin / 123456</b><br>
+          登录成功后 token 保存在 localStorage，7 天内刷新页面无需重新登录；所有后台接口都会校验 token。
+        </div>
+      </section>
+    </main>
+
+    <footer class="ssc-footer">
+      <p class="ssc-footer__brand">漫行 CITY GUIDE</p>
+      <p class="ssc-footer__slogan">把熟悉的日常，走成一段新的风景。</p>
+      <nav class="ssc-footer__links" aria-label="页脚导航">
+        <a href="about.html">关于漫行</a>
+        <a href="about.html#help">使用帮助</a>
+        <a href="about.html#tech">技术说明</a>
+        <a href="admin/index.html">后台管理</a>
+      </nav>
+      <p class="ssc-footer__copy">© 2026 漫行 City Guide · 大连东软信息学院《高级网页设计I》三级项目<br>孙绍词 · 24001010806</p>
+    </footer>
+
+    <div class="ssc-toast" id="sscToast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/ssc-demo.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

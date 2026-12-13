@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="关于漫行 City Guide：项目简介、功能清单、技术架构与接口说明、使用帮助与开发日志。大连东软信息学院《高级网页设计I》三级项目。">
+  <title>关于 · 漫行 City Guide</title>
+  <!--
+    姓名：孙绍词 | 学号：24001010806 | 时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+    页面：关于/帮助页 about.html（静态内容 + 技术说明 + 开发日志）
+  -->
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/ssc.css">
+</head>
+<body class="ssc-body" data-page="about">
+  <div class="ssc-shell">
+    <header class="ssc-header ssc-header--solid" id="sscHeader">
+      <div class="ssc-header__inner">
+        <button class="ssc-back" data-back="index.html" aria-label="返回">
+          <svg class="ssc-icon"><use href="images/icons.svg#icon-back"></use></svg>
+        </button>
+        <span class="ssc-header__title">关于漫行</span>
+        <a class="ssc-iconbtn" href="search.html" aria-label="搜索">
+          <svg class="ssc-icon"><use href="images/icons.svg#icon-search"></use></svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="ssc-main">
+      <div class="ssc-about-hero">
+        <span class="ssc-eyebrow"><i></i>ABOUT THIS PROJECT</span>
+        <h1>把一座城市，<br>整理成可以慢慢走的清单</h1>
+        <p>漫行 City Guide 是一个移动端城市漫游指南。它不追求“打卡效率”，而是按心情给人推荐去处：
+          清晨的湖、下午的咖啡、傍晚的老街、夜里的河。每个地点都有适合去的时间、怎么走的提示，以及真实用户的留言。</p>
+      </div>
+
+      <section class="ssc-about-block">
+        <h2>这个网站能做什么</h2>
+        <ul>
+          <li>首页轮播与编辑精选：每周更新值得走一趟的地方，支持手势滑动与自动播放</li>
+          <li>分类列表：湖山散步、咖啡小坐、艺文空间、老街市集、夜色微醺，支持四种排序与分页</li>
+          <li>地点详情：URL 传参取 id，展示正文、开放时间、实用提示、顺路推荐与评论</li>
+          <li>关键词搜索：输入联想、搜索历史本地保存、结果关键词高亮</li>
+          <li>账号体系：注册、登录、图形验证码、密码加盐哈希、token 登录态保持</li>
+          <li>我的收藏 / 我的行程 / 个人中心统计</li>
+          <li>AI 行程规划：选择天数、同行者与偏好，生成逐日时间轴行程</li>
+          <li>后台管理：地点、分类、用户、评论四个实体的增删改查、搜索、分页与数据仪表盘</li>
+        </ul>
+      </section>
+
+      <section class="ssc-about-block" id="tech">
+        <h2>技术说明</h2>
+        <div class="ssc-about-tech">
+          <div><b>前端</b><span>HTML5 + CSS3 + 原生 JavaScript（ES6+），无任何框架、无 CDN，全部资源本地</span></div>
+          <div><b>布局</b><span>Flex / Grid 移动端布局，viewport 与安全区适配，基准宽度 390px，最大 480px 居中</span></div>
+          <div><b>样式</b><span>单一外部样式 css/ssc.css，CSS 变量统一色板与圆角，按 1-9 编号分节</span></div>
+          <div><b>图标</b><span>本地 SVG 图标雪碧图 images/icons.svg，共 34 个自绘线性图标，通过 &lt;use&gt; 复用</span></div>
+          <div><b>后端</b><span>Node.js + Express，RESTful + MVC 分层（routes / controllers / models / services），cors 开放跨域</span></div>
+          <div><b>数据库</b><span>MySQL 8.0（库名 ssc_navigation），7 张表，表名与字段统一 ssc_ 前缀，凭据只写在 backend/.env</span></div>
+          <div><b>接口</b><span>RESTful 风格，统一响应 { code, msg, data }，前台 16 个 + 后台 17 个，另有健康检查接口，端口固定 8806</span></div>
+          <div><b>鉴权</b><span>登录返回 token 存 localStorage，请求头 Authorization: Bearer，服务端校验会话与角色</span></div>
+          <div><b>LLM</b><span>服务端调用聊天补全接口，密钥只存在于 backend/.env，未配置时降级为本地推荐引擎</span></div>
+          <div><b>图表</b><span>后台三个图表均为手写原生 SVG（柱状 / 折线 / 环形），不引入任何图表库，数据来自 /api/admin/stat/overview</span></div>
+        </div>
+      </section>
+
+      <section class="ssc-about-block" id="help">
+        <h2>使用帮助</h2>
+        <ul>
+          <li><b>本机运行：</b>双击根目录 <code>start.bat</code>，或在 <code>backend</code> 目录执行 <code>npm start</code>，浏览器打开 <code>http://localhost:8806</code>（首次需先导入 <code>backend/ssc_schema.sql</code> 与 <code>ssc_seed.sql</code>）。</li>
+          <li><b>演示账号：</b>普通用户 <code>linxiaoman / 123456</code>，管理员 <code>admin / 123456</code>（数据库连接信息见 <code>backend/.env</code>）。</li>
+          <li><b>收藏失败：</b>收藏、评论、生成并保存行程都需要登录，未登录会跳转登录页并在登录后回到原页面。</li>
+          <li><b>忘记密码：</b>课程演示项目未接入短信服务，可在后台用户管理中重置密码（管理员操作）。</li>
+          <li><b>AI 行程没有内容：</b>若服务端未配置大模型密钥，会使用本地推荐引擎给出同样结构的结果，功能不受影响。</li>
+        </ul>
+      </section>
+
+      <section class="ssc-about-block">
+        <h2>开发日志</h2>
+        <ul class="ssc-log">
+          <li><time>12-05</time><span>确定选题与页面清单，搭目录、写 agents.md 与 README，导入四级项目原型</span></li>
+          <li><time>12-05</time><span>设计 7 张表与 34 个接口，写入测试数据，跑通接口自测脚本</span></li>
+          <li><time>12-05</time><span>完成首页、列表、详情、搜索、登录、注册、个人中心、收藏、行程、关于共 10 个前台页面</span></li>
+          <li><time>12-05</time><span>完成后台 4 个实体管理与原生 SVG 仪表盘，接入鉴权拦截</span></li>
+          <li><time>12-05</time><span>按要求补齐提示词记录、接口文档、数据库文档与页面截图，撰写项目报告</span></li>
+        </ul>
+      </section>
+
+      <section class="ssc-about-block">
+        <h2>关于作者</h2>
+        <p>孙绍词 · 学号 24001010806<br>大连东软信息学院《高级网页设计I》三级项目<br>
+          选题：导航（城市漫游指南）· 移动端 · 后端路径 A（真实后端 + 真实数据库）</p>
+        <p style="margin-top:10px;color:var(--ssc-muted);font-size:11.5px">
+          页面内所有文字均由 HTML 与 CSS 实现，配图为项目本地图片素材，未使用任何带文字的截图充当页面内容。
+        </p>
+      </section>
+    </main>
+
+    <footer class="ssc-footer">
+      <p class="ssc-footer__brand">漫行 CITY GUIDE</p>
+      <p class="ssc-footer__slogan">把熟悉的日常，走成一段新的风景。</p>
+      <nav class="ssc-footer__links" aria-label="页脚导航">
+        <a href="about.html">关于漫行</a>
+        <a href="about.html#help">使用帮助</a>
+        <a href="about.html#tech">技术说明</a>
+        <a href="admin/index.html">后台管理</a>
+      </nav>
+      <p class="ssc-footer__copy">© 2026 漫行 City Guide · 大连东软信息学院《高级网页设计I》三级项目<br>孙绍词 · 24001010806</p>
+    </footer>
+
+    <nav class="ssc-tabbar" aria-label="底部导航">
+      <div class="ssc-tabbar__inner">
+        <a class="ssc-tab" href="index.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-home"></use></svg><span>首页</span></a>
+        <a class="ssc-tab" href="list.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-grid"></use></svg><span>分类</span></a>
+        <a class="ssc-tab" href="plan.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-spark"></use></svg><span>行程</span></a>
+        <a class="ssc-tab" href="favorites.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-heart"></use></svg><span>收藏</span></a>
+        <a class="ssc-tab" href="profile.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-user"></use></svg><span>我的</span></a>
+      </div>
+    </nav>
+
+    <button class="ssc-backtop" id="sscBackTop" aria-label="返回顶部">
+      <svg class="ssc-icon"><use href="images/icons.svg#icon-up"></use></svg>
+    </button>
+    <div class="ssc-toast" id="sscToast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/ssc-demo.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+</body>
+</html>

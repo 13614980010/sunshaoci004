@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="漫行 City Guide AI 行程规划：选择天数、同行者与偏好，由大模型结合站内地点数据排出逐日行程，密钥只在服务端。">
+  <title>AI 行程 · 漫行 City Guide</title>
+  <!--
+    姓名：孙绍词 | 学号：24001010806 | 时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+    页面：AI 行程 plan.html（LLM 调用：天数 / 同行者 / 偏好 → 逐日时间轴行程）
+  -->
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/ssc.css">
+</head>
+<body class="ssc-body" data-page="plan">
+  <div class="ssc-shell">
+    <header class="ssc-header ssc-header--solid" id="sscHeader">
+      <div class="ssc-header__inner">
+        <button class="ssc-back" data-back="index.html" aria-label="返回">
+          <svg class="ssc-icon"><use href="images/icons.svg#icon-back"></use></svg>
+        </button>
+        <span class="ssc-header__title">AI 行程规划</span>
+        <a class="ssc-iconbtn" href="favorites.html" aria-label="我的收藏">
+          <svg class="ssc-icon"><use href="images/icons.svg#icon-heart"></use></svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="ssc-main">
+      <div class="ssc-plan-hero">
+        <span class="ssc-eyebrow"><i></i>LLM POWERED ROUTE</span>
+        <h1>把想去的地方<br><em>排成不赶时间的一天</em></h1>
+        <p>告诉它你有几天、和谁一起、想怎么走，它会在站内地点里挑出顺路的组合。</p>
+      </div>
+
+      <form id="sscPlanForm">
+        <section class="ssc-panel">
+          <h2>玩几天</h2>
+          <div class="ssc-option-row" id="sscDays">
+            <button class="ssc-option is-active" type="button" data-days="1">1 天</button>
+            <button class="ssc-option" type="button" data-days="2">2 天</button>
+            <button class="ssc-option" type="button" data-days="3">3 天</button>
+          </div>
+        </section>
+
+        <section class="ssc-panel">
+          <h2>和谁一起</h2>
+          <div class="ssc-option-row" id="sscParty">
+            <button class="ssc-option is-active" type="button" data-party="一个人">一个人</button>
+            <button class="ssc-option" type="button" data-party="和朋友">和朋友</button>
+            <button class="ssc-option" type="button" data-party="和恋人">和恋人</button>
+            <button class="ssc-option" type="button" data-party="带家人">带家人</button>
+          </div>
+        </section>
+
+        <section class="ssc-panel">
+          <h2>想怎么走 <span class="ssc-count">（最多选 3 个）</span></h2>
+          <div class="ssc-pref-grid" id="sscPrefs">
+            <button class="ssc-pref is-active" type="button" data-pref="湖边散步">
+              <svg class="ssc-icon"><use href="images/icons.svg#icon-leaf"></use></svg>湖边散步
+            </button>
+            <button class="ssc-pref" type="button" data-pref="咖啡与书">
+              <svg class="ssc-icon"><use href="images/icons.svg#icon-cup"></use></svg>咖啡与书
+            </button>
+            <button class="ssc-pref" type="button" data-pref="看展看建筑">
+              <svg class="ssc-icon"><use href="images/icons.svg#icon-frame"></use></svg>看展看建筑
+            </button>
+            <button class="ssc-pref" type="button" data-pref="老街与市集">
+              <svg class="ssc-icon"><use href="images/icons.svg#icon-shop"></use></svg>老街与市集
+            </button>
+            <button class="ssc-pref" type="button" data-pref="夜色与酒">
+              <svg class="ssc-icon"><use href="images/icons.svg#icon-moon"></use></svg>夜色与酒
+            </button>
+            <button class="ssc-pref" type="button" data-pref="随便走走">
+              <svg class="ssc-icon"><use href="images/icons.svg#icon-route"></use></svg>随便走走
+            </button>
+          </div>
+        </section>
+
+        <button class="ssc-btn ssc-btn--block" type="submit" id="sscPlanSubmit" style="margin-top:16px">
+          <svg class="ssc-icon" style="width:17px;height:17px"><use href="images/icons.svg#icon-spark"></use></svg>
+          生成我的行程
+        </button>
+        <p class="ssc-count" style="text-align:center;margin-top:10px" id="sscLlmTip">
+          调用大模型生成，密钥只在服务端；未配置密钥时自动切到本地推荐引擎。
+        </p>
+      </form>
+
+      <section class="ssc-plan-result" id="sscPlanResult" hidden aria-live="polite"></section>
+
+      <section class="ssc-section" id="sscMyPlans" hidden>
+        <div class="ssc-section__head">
+          <div>
+            <span class="ssc-eyebrow"><i></i>SAVED TRIPS</span>
+            <h2 style="font-size:16px">我保存过的行程</h2>
+          </div>
+          <a class="ssc-section__more" href="profile.html">去个人中心</a>
+        </div>
+        <div class="ssc-plan-mini" id="sscPlanHistory"></div>
+      </section>
+    </main>
+
+    <footer class="ssc-footer">
+      <p class="ssc-footer__brand">漫行 CITY GUIDE</p>
+      <p class="ssc-footer__slogan">把熟悉的日常，走成一段新的风景。</p>
+      <nav class="ssc-footer__links" aria-label="页脚导航">
+        <a href="about.html">关于漫行</a>
+        <a href="about.html#help">使用帮助</a>
+        <a href="about.html#tech">技术说明</a>
+        <a href="admin/index.html">后台管理</a>
+      </nav>
+      <p class="ssc-footer__copy">© 2026 漫行 City Guide · 大连东软信息学院《高级网页设计I》三级项目<br>孙绍词 · 24001010806</p>
+    </footer>
+
+    <nav class="ssc-tabbar" aria-label="底部导航">
+      <div class="ssc-tabbar__inner">
+        <a class="ssc-tab" href="index.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-home"></use></svg><span>首页</span></a>
+        <a class="ssc-tab" href="list.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-grid"></use></svg><span>分类</span></a>
+        <a class="ssc-tab" href="plan.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-spark"></use></svg><span>行程</span></a>
+        <a class="ssc-tab" href="favorites.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-heart"></use></svg><span>收藏</span></a>
+        <a class="ssc-tab" href="profile.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-user"></use></svg><span>我的</span></a>
+      </div>
+    </nav>
+
+    <button class="ssc-backtop" id="sscBackTop" aria-label="返回顶部">
+      <svg class="ssc-icon"><use href="images/icons.svg#icon-up"></use></svg>
+    </button>
+    <div class="ssc-toast" id="sscToast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/ssc-demo.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/plan.js"></script>
+</body>
+</html>

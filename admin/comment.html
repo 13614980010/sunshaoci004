@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f3ec">
+  <meta name="description" content="漫行 City Guide 后台评论管理：评论列表、按状态筛选、搜索、分页、隐藏或恢复显示、删除评论。">
+  <title>评论管理 · 漫行后台</title>
+  <!--
+    姓名：孙绍词 | 学号：24001010806 | 时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+    页面：后台评论管理 admin/comment.html（查 + 状态切换 + 删除 + 搜索 + 分页）
+  -->
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/ssc.css">
+</head>
+<body class="ssc-admin-body" data-page="comment">
+  <div class="ssc-admin">
+    <aside class="ssc-admin__side">
+      <div class="ssc-admin__brand">
+        <span class="mark">漫</span>
+        <div><strong>漫行后台</strong><small>CITY GUIDE ADMIN</small></div>
+      </div>
+      <nav class="ssc-admin__nav" aria-label="后台导航">
+        <a href="index.html" data-nav="dashboard"><svg class="ssc-icon"><use href="../images/icons.svg#icon-chart"></use></svg>仪表盘</a>
+        <a href="place.html" data-nav="place"><svg class="ssc-icon"><use href="../images/icons.svg#icon-leaf"></use></svg>地点管理</a>
+        <a href="category.html" data-nav="category"><svg class="ssc-icon"><use href="../images/icons.svg#icon-grid"></use></svg>分类管理</a>
+        <a href="user.html" data-nav="user"><svg class="ssc-icon"><use href="../images/icons.svg#icon-user"></use></svg>用户管理</a>
+        <a href="comment.html" data-nav="comment"><svg class="ssc-icon"><use href="../images/icons.svg#icon-comment"></use></svg>评论管理</a>
+        <a href="db.html" data-nav="db"><svg class="ssc-icon"><use href="../images/icons.svg#icon-book"></use></svg>数据库</a>
+      </nav>
+      <div class="ssc-admin__foot">
+        <p>孙绍词 · 24001010806</p>
+        <p><a href="../index.html">← 返回前台</a></p>
+        <p><a href="#" id="sscAdminLogout">退出登录</a></p>
+      </div>
+    </aside>
+
+    <main class="ssc-admin__main">
+      <div class="ssc-admin__top">
+        <div>
+          <h1>评论管理</h1>
+          <p class="ssc-count">对应前台：地点详情页的用户留言与评分</p>
+        </div>
+        <div class="ssc-user">
+          <span class="ssc-avatar" style="width:28px;height:28px;font-size:12px">管</span>
+          <span data-admin-name>管理员</span>
+        </div>
+      </div>
+
+      <section class="ssc-table-wrap">
+        <div class="ssc-toolbar">
+          <div class="ssc-searchbar">
+            <svg class="ssc-icon"><use href="../images/icons.svg#icon-search"></use></svg>
+            <input type="search" id="sscKw" placeholder="搜索评论内容 / 用户 / 地点">
+          </div>
+          <select id="sscStatusFilter" aria-label="按状态筛选">
+            <option value="">全部状态</option>
+            <option value="1">显示中</option>
+            <option value="0">已隐藏</option>
+          </select>
+          <span class="ssc-count" id="sscHint" style="margin-left:auto">隐藏后前台详情页不再显示</span>
+        </div>
+
+        <table class="ssc-table">
+          <thead>
+            <tr>
+              <th style="width:46px">ID</th>
+              <th>地点</th>
+              <th>用户</th>
+              <th>评分</th>
+              <th>内容</th>
+              <th>状态</th>
+              <th>时间</th>
+              <th style="width:130px">操作</th>
+            </tr>
+          </thead>
+          <tbody id="sscRows">
+            <tr><td colspan="8" class="ssc-count" style="padding:26px;text-align:center">正在加载…</td></tr>
+          </tbody>
+        </table>
+        <div class="ssc-pager" id="sscPager"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="ssc-toast" id="sscToast" role="status" aria-live="polite"></div>
+
+  <script src="../js/ssc-demo.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/admin/common.js"></script>
+  <script src="../js/admin/comment.js"></script>
+</body>
+</html>
