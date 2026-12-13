@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="漫行 City Guide 搜索页：关键词搜索杭州去处，支持输入联想、搜索历史本地存储、关键词高亮与结果分页。">
+  <title>搜索 · 漫行 City Guide</title>
+  <!--
+    姓名：孙绍词 | 学号：24001010806 | 时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+    页面：搜索页 search.html（关键词搜索 + 输入联想 + 历史记录 localStorage）
+  -->
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/ssc.css">
+</head>
+<body class="ssc-body" data-page="search">
+  <div class="ssc-shell">
+    <header class="ssc-header ssc-header--solid" id="sscHeader">
+      <div class="ssc-header__inner">
+        <button class="ssc-back" data-back="index.html" aria-label="返回">
+          <svg class="ssc-icon"><use href="images/icons.svg#icon-back"></use></svg>
+        </button>
+        <span class="ssc-header__title">搜索</span>
+      </div>
+    </header>
+
+    <main class="ssc-main">
+      <div class="ssc-search-bar-wrap">
+        <form class="ssc-searchbar" id="sscSearchForm" role="search">
+          <svg class="ssc-icon"><use href="images/icons.svg#icon-search"></use></svg>
+          <input type="search" id="sscSearchInput" name="kw" placeholder="搜地点、街区、标签，如 咖啡 / 老街" autocomplete="off" enterkeyhint="search" aria-label="搜索关键词">
+          <button type="button" id="sscClear" aria-label="清空关键词" hidden>
+            <svg class="ssc-icon" style="width:16px;height:16px"><use href="images/icons.svg#icon-close"></use></svg>
+          </button>
+          <button class="ssc-btn" type="submit" style="min-height:32px;padding:0 14px;font-size:12px">搜索</button>
+        </form>
+        <div id="sscSuggest"></div>
+      </div>
+
+      <!-- 搜索历史：localStorage 读写，最多保留 8 条 -->
+      <section class="ssc-section" id="sscHistoryBox" aria-label="搜索历史">
+        <div class="ssc-section__head">
+          <div><h2 style="font-size:15px">最近搜索</h2></div>
+          <button class="ssc-section__more" id="sscHistoryClear" type="button">清空</button>
+        </div>
+        <div class="ssc-history" id="sscHistory"></div>
+      </section>
+
+      <section class="ssc-section" aria-label="热门搜索">
+        <div class="ssc-section__head">
+          <div>
+            <span class="ssc-eyebrow"><i></i>TRENDING NOW</span>
+            <h2 style="font-size:15px">大家在找</h2>
+          </div>
+        </div>
+        <div class="ssc-chips" style="margin:0;padding:0" id="sscHot"></div>
+      </section>
+
+      <section class="ssc-section" id="sscResultBox" hidden aria-label="搜索结果" aria-live="polite">
+        <div class="ssc-section__head">
+          <div>
+            <span class="ssc-eyebrow"><i></i>SEARCH RESULT</span>
+            <h2 id="sscResultTitle" style="font-size:16px">搜索结果</h2>
+          </div>
+          <span class="ssc-count" id="sscResultCount"></span>
+        </div>
+        <div class="ssc-card-list" id="sscResult"></div>
+        <button class="ssc-loadmore" id="sscResultMore" type="button" hidden>加载更多结果</button>
+      </section>
+    </main>
+
+    <footer class="ssc-footer">
+      <p class="ssc-footer__brand">漫行 CITY GUIDE</p>
+      <p class="ssc-footer__slogan">把熟悉的日常，走成一段新的风景。</p>
+      <nav class="ssc-footer__links" aria-label="页脚导航">
+        <a href="about.html">关于漫行</a>
+        <a href="about.html#help">使用帮助</a>
+        <a href="about.html#tech">技术说明</a>
+        <a href="admin/index.html">后台管理</a>
+      </nav>
+      <p class="ssc-footer__copy">© 2026 漫行 City Guide · 大连东软信息学院《高级网页设计I》三级项目<br>孙绍词 · 24001010806</p>
+    </footer>
+
+    <nav class="ssc-tabbar" aria-label="底部导航">
+      <div class="ssc-tabbar__inner">
+        <a class="ssc-tab" href="index.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-home"></use></svg><span>首页</span></a>
+        <a class="ssc-tab" href="list.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-grid"></use></svg><span>分类</span></a>
+        <a class="ssc-tab" href="plan.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-spark"></use></svg><span>行程</span></a>
+        <a class="ssc-tab" href="favorites.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-heart"></use></svg><span>收藏</span></a>
+        <a class="ssc-tab" href="profile.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-user"></use></svg><span>我的</span></a>
+      </div>
+    </nav>
+
+    <button class="ssc-backtop" id="sscBackTop" aria-label="返回顶部">
+      <svg class="ssc-icon"><use href="images/icons.svg#icon-up"></use></svg>
+    </button>
+    <div class="ssc-toast" id="sscToast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

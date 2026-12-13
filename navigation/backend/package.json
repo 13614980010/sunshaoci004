@@ -1,0 +1,19 @@
+{
+  "name": "ssc-navigation-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "漫行 City Guide 后端 · Express + MySQL（三级项目）",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "author": "孙绍词 24001010806",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.12.0"
+  }
+}

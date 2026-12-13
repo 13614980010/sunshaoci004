@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- 漫行 City Guide 站点图标：本地 SVG，不使用任何外部资源 -->
+  <rect width="64" height="64" rx="18" fill="#1c493e"/>
+  <path d="M16 44c8-2 10-10 16-10s8 8 16 10" fill="none" stroke="#dbef90" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="32" cy="22" r="5" fill="#dbef90"/>
+</svg>

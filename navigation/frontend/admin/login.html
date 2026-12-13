@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="漫行 City Guide 后台登录：仅管理员账号可进入，登录后由接口鉴权，未登录访问管理接口返回 401。">
+  <title>后台登录 · 漫行 City Guide</title>
+  <!--
+    姓名：孙绍词 | 学号：24001010806 | 时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+    页面：后台登录 admin/login.html（复用前台登录逻辑，额外校验 role=admin）
+  -->
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/ssc.css">
+</head>
+<body data-page="admin-login">
+  <div class="ssc-admin-login">
+    <div class="ssc-admin-login__panel">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+        <span class="ssc-brand__mark">漫</span>
+        <div style="line-height:1.25">
+          <strong style="display:block;font-size:15px;letter-spacing:.06em">漫行后台</strong>
+          <small style="display:block;font-family:var(--ssc-font-en);font-size:9px;letter-spacing:.16em;color:var(--ssc-muted)">CITY GUIDE ADMIN</small>
+        </div>
+      </div>
+      <h1>管理员登录</h1>
+      <p>后台仅对 role = admin 的账号开放，所有管理接口都会校验 token。</p>
+
+      <form class="ssc-form" id="sscLoginForm" novalidate>
+        <div class="ssc-field">
+          <label class="ssc-field__label" for="sscUsername">管理员账号 <em>*</em></label>
+          <div class="ssc-field__box" id="sscUsernameBox">
+            <svg class="ssc-icon"><use href="../images/icons.svg#icon-user"></use></svg>
+            <input type="text" id="sscUsername" name="username" placeholder="如 admin" autocomplete="username" required>
+          </div>
+          <span class="ssc-field__err" id="sscUsernameErr"></span>
+        </div>
+
+        <div class="ssc-field">
+          <label class="ssc-field__label" for="sscPassword">密码 <em>*</em></label>
+          <div class="ssc-field__box" id="sscPasswordBox">
+            <svg class="ssc-icon"><use href="../images/icons.svg#icon-lock"></use></svg>
+            <input type="password" id="sscPassword" name="password" placeholder="6-20 位，含字母与数字" autocomplete="current-password" required>
+            <button type="button" id="sscTogglePw" aria-label="显示密码">
+              <svg class="ssc-icon" style="width:16px;height:16px"><use href="../images/icons.svg#icon-eye"></use></svg>
+            </button>
+          </div>
+          <span class="ssc-field__err" id="sscPasswordErr"></span>
+        </div>
+
+        <div class="ssc-field">
+          <label class="ssc-field__label" for="sscCaptcha">
+            图形验证码 <em>*</em>
+            <button type="button" id="sscRefreshCaptcha" style="color:var(--ssc-forest-soft);font-size:11px">换一张</button>
+          </label>
+          <div class="ssc-captcha">
+            <div class="ssc-field__box" style="flex:1" id="sscCaptchaBox">
+              <svg class="ssc-icon"><use href="../images/icons.svg#icon-check"></use></svg>
+              <input type="text" id="sscCaptcha" name="captchaCode" placeholder="4 位字符" maxlength="4" autocomplete="off" required>
+            </div>
+            <button class="ssc-captcha__box" id="sscCaptchaImg" type="button" aria-label="点击刷新验证码"></button>
+          </div>
+          <span class="ssc-field__err" id="sscCaptchaErr"></span>
+        </div>
+
+        <div class="ssc-auth__extra">
+          <label class="ssc-check"><input type="checkbox" id="sscRemember" checked>保持登录</label>
+          <a href="../index.html" style="color:var(--ssc-muted)">返回前台</a>
+        </div>
+
+        <button class="ssc-btn ssc-btn--block" type="submit" id="sscSubmit">进入后台</button>
+      </form>
+
+      <div class="ssc-auth__hint">
+        演示账号：<b>admin / 123456</b>（管理员）。密码在数据库中以 scrypt 加盐哈希保存，登录成功返回 7 天有效期的 token。
+      </div>
+    </div>
+  </div>
+
+  <div class="ssc-toast" id="sscToast" role="status" aria-live="polite"></div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>

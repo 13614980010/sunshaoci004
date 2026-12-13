@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="漫行 City Guide 个人中心：查看昵称与登录信息、收藏 / 评论 / 行程数量、最近行程、动效开关与退出登录。">
+  <title>我的 · 漫行 City Guide</title>
+  <!--
+    姓名：孙绍词 | 学号：24001010806 | 时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+    页面：个人中心 profile.html（登录态读取 /api/user/profile + 最近行程 + 设置）
+  -->
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/ssc.css">
+</head>
+<body class="ssc-body" data-page="profile">
+  <div class="ssc-shell">
+    <header class="ssc-header ssc-header--solid" id="sscHeader">
+      <div class="ssc-header__inner">
+        <span class="ssc-header__title">我的漫行</span>
+        <a class="ssc-iconbtn" href="about.html" aria-label="关于漫行">
+          <svg class="ssc-icon"><use href="images/icons.svg#icon-info"></use></svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="ssc-main">
+      <!-- 未登录：显示登录引导；已登录：显示用户信息（JS 控制显隐） -->
+      <section id="sscGuest" hidden>
+        <div class="ssc-auth__head" style="padding-top:18px">
+          <span class="ssc-eyebrow"><i></i>NOT SIGNED IN</span>
+          <h1>还没有登录</h1>
+          <p>登录后可以收藏去处、写评论、保存 AI 行程，并在多设备间同步。</p>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:18px">
+          <a class="ssc-btn ssc-btn--block" href="login.html?redirect=profile.html">登录</a>
+          <a class="ssc-btn ssc-btn--ghost ssc-btn--block" href="register.html">注册</a>
+        </div>
+      </section>
+
+      <section id="sscLogged" hidden>
+        <div class="ssc-profile">
+          <div class="ssc-profile__row">
+            <div class="ssc-profile__avatar" id="sscAvatar">漫</div>
+            <div class="ssc-profile__info">
+              <h1 id="sscNickname">…</h1>
+              <p id="sscAccount">@username</p>
+            </div>
+            <span class="ssc-profile__badge" id="sscRoleBadge">读者</span>
+          </div>
+          <div class="ssc-profile__stats">
+            <a href="favorites.html">
+              <b id="sscStatFav">0</b><span>收藏去处</span>
+            </a>
+            <a href="plan.html">
+              <b id="sscStatPlan">0</b><span>AI 行程</span>
+            </a>
+            <a href="#sscRecent">
+              <b id="sscStatCmt">0</b><span>发表评论</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="ssc-menu" aria-label="功能菜单">
+          <a class="ssc-menu__item" href="favorites.html">
+            <svg class="ssc-icon"><use href="images/icons.svg#icon-heart"></use></svg>
+            我的收藏<small id="sscMenuFav">0 个地点</small>
+          </a>
+          <a class="ssc-menu__item" href="plan.html">
+            <svg class="ssc-icon"><use href="images/icons.svg#icon-route"></use></svg>
+            AI 行程规划<small>用大模型排路线</small>
+          </a>
+          <a class="ssc-menu__item" href="search.html">
+            <svg class="ssc-icon"><use href="images/icons.svg#icon-search"></use></svg>
+            搜索与历史<small>保存在本机</small>
+          </a>
+          <a class="ssc-menu__item" href="about.html#tech">
+            <svg class="ssc-icon"><use href="images/icons.svg#icon-info"></use></svg>
+            关于与技术说明<small>三级项目</small>
+          </a>
+          <div class="ssc-menu__item" style="cursor:default">
+            <svg class="ssc-icon"><use href="images/icons.svg#icon-spark"></use></svg>
+            减少动效<small>降低动画干扰</small>
+            <span class="ssc-switch" id="sscMotionSwitch" role="switch" aria-checked="false" tabindex="0"></span>
+          </div>
+        </div>
+
+        <!-- 最近行程：来自 /api/plan/list -->
+        <section class="ssc-section" id="sscRecent">
+          <div class="ssc-section__head">
+            <div>
+              <span class="ssc-eyebrow"><i></i>RECENT TRIPS</span>
+              <h2 style="font-size:16px">最近的行程</h2>
+            </div>
+            <a class="ssc-section__more" href="plan.html">再排一条</a>
+          </div>
+          <div class="ssc-plan-mini" id="sscPlanMini"></div>
+        </section>
+
+        <button class="ssc-menu__item is-danger" id="sscLogout" style="width:100%;justify-content:flex-start;margin-top:18px;border-radius:var(--ssc-radius);background:var(--ssc-white);box-shadow:0 1px 0 var(--ssc-line-soft)">
+          <svg class="ssc-icon"><use href="images/icons.svg#icon-logout"></use></svg>
+          退出登录
+        </button>
+        <p class="ssc-count" style="text-align:center;margin-top:12px" id="sscLoginMeta"></p>
+      </section>
+    </main>
+
+    <footer class="ssc-footer">
+      <p class="ssc-footer__brand">漫行 CITY GUIDE</p>
+      <p class="ssc-footer__slogan">把熟悉的日常，走成一段新的风景。</p>
+      <nav class="ssc-footer__links" aria-label="页脚导航">
+        <a href="about.html">关于漫行</a>
+        <a href="about.html#help">使用帮助</a>
+        <a href="about.html#tech">技术说明</a>
+        <a href="admin/index.html">后台管理</a>
+      </nav>
+      <p class="ssc-footer__copy">© 2026 漫行 City Guide · 大连东软信息学院《高级网页设计I》三级项目<br>孙绍词 · 24001010806</p>
+    </footer>
+
+    <nav class="ssc-tabbar" aria-label="底部导航">
+      <div class="ssc-tabbar__inner">
+        <a class="ssc-tab" href="index.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-home"></use></svg><span>首页</span></a>
+        <a class="ssc-tab" href="list.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-grid"></use></svg><span>分类</span></a>
+        <a class="ssc-tab" href="plan.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-spark"></use></svg><span>行程</span></a>
+        <a class="ssc-tab" href="favorites.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-heart"></use></svg><span>收藏</span></a>
+        <a class="ssc-tab" href="profile.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-user"></use></svg><span>我的</span></a>
+      </div>
+    </nav>
+
+    <button class="ssc-backtop" id="sscBackTop" aria-label="返回顶部">
+      <svg class="ssc-icon"><use href="images/icons.svg#icon-up"></use></svg>
+    </button>
+    <div class="ssc-toast" id="sscToast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

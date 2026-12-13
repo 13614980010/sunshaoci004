@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="漫行 City Guide —— 杭州城市漫游指南：湖山散步、咖啡小坐、艺文空间、老街市集与夜色微醺。">
+  <title>首页 · 漫行 City Guide</title>
+  <!--
+    姓名：孙绍词 | 学号：24001010806 | 时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+    页面：首页 index.html（一级页面，含轮播、分类入口、精选推荐、路线推荐）
+  -->
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/ssc.css">
+</head>
+<body class="ssc-body" data-page="home">
+  <div class="ssc-shell">
+    <header class="ssc-header ssc-header--transparent" id="sscHeader">
+      <div class="ssc-header__inner">
+        <a class="ssc-brand" href="index.html">
+          <span class="ssc-brand__mark">漫</span>
+          <span class="ssc-brand__text"><strong>漫行</strong><small>CITY GUIDE</small></span>
+        </a>
+        <a class="ssc-iconbtn" href="search.html" aria-label="搜索">
+          <svg class="ssc-icon"><use href="images/icons.svg#icon-search"></use></svg>
+        </a>
+        <a class="ssc-iconbtn" href="profile.html" aria-label="我的" data-user-entry>
+          <svg class="ssc-icon"><use href="images/icons.svg#icon-user"></use></svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="ssc-main">
+      <!-- 轮播图：数据来自 /api/place/recommend，支持自动播放、手势滑动与指示点 -->
+      <section class="ssc-home-hero" aria-label="本周精选">
+        <div class="ssc-hero" id="sscHero">
+          <div class="ssc-hero__track" id="sscHeroTrack">
+            <article class="ssc-hero__slide">
+              <img src="images/lake-dawn.jpg" alt="清晨的西湖与摇橹船">
+              <div class="ssc-hero__copy">
+                <span class="ssc-eyebrow"><i></i>THIS WEEK IN HANGZHOU</span>
+                <h1>沿着湖风，<br>过一个慢周末</h1>
+                <p>正在加载本周推荐…</p>
+              </div>
+            </article>
+          </div>
+          <canvas class="ssc-hero__canvas" id="sscHeroCanvas" aria-hidden="true"></canvas>
+          <div class="ssc-hero__dots" id="sscHeroDots"></div>
+          <span class="ssc-hero__count" id="sscHeroCount">01 / 01</span>
+        </div>
+      </section>
+
+      <div class="ssc-quick ssc-stagger" aria-label="快捷入口">
+        <a class="ssc-quick__item" href="list.html?sort=distance">
+          <svg class="ssc-icon"><use href="images/icons.svg#icon-location"></use></svg>
+          <span>附近去处</span>
+        </a>
+        <a class="ssc-quick__item" href="list.html?categoryId=5">
+          <svg class="ssc-icon"><use href="images/icons.svg#icon-moon"></use></svg>
+          <span>今晚去哪</span>
+        </a>
+        <a class="ssc-quick__item" href="favorites.html">
+          <svg class="ssc-icon"><use href="images/icons.svg#icon-heart"></use></svg>
+          <span>我的收藏</span>
+        </a>
+        <a class="ssc-quick__item" href="plan.html">
+          <svg class="ssc-icon"><use href="images/icons.svg#icon-spark"></use></svg>
+          <span>AI 规划</span>
+        </a>
+      </div>
+
+      <section class="ssc-section" aria-label="全部分类">
+        <div class="ssc-section__head">
+          <div>
+            <span class="ssc-eyebrow"><i></i>EXPLORE BY MOOD</span>
+            <h2>按心情挑一个去处</h2>
+          </div>
+          <a class="ssc-section__more" href="list.html">全部分类
+            <svg class="ssc-icon" style="width:14px;height:14px"><use href="images/icons.svg#icon-arrow"></use></svg>
+          </a>
+        </div>
+        <div class="ssc-cat-strip" id="sscCatStrip"></div>
+      </section>
+
+      <section class="ssc-section" aria-label="本周推荐">
+        <div class="ssc-section__head">
+          <div>
+            <span class="ssc-eyebrow"><i></i>EDITOR'S PICK</span>
+            <h2>这周值得走一趟</h2>
+          </div>
+          <a class="ssc-section__more" href="list.html?sort=rating">更多推荐
+            <svg class="ssc-icon" style="width:14px;height:14px"><use href="images/icons.svg#icon-arrow"></use></svg>
+          </a>
+        </div>
+        <div id="sscFeature"></div>
+        <div class="ssc-grid" id="sscPickGrid" style="margin-top:12px"></div>
+      </section>
+
+      <section class="ssc-section" aria-label="路线推荐">
+        <div class="ssc-route-card">
+          <span class="ssc-eyebrow"><i></i>HALF DAY ROUTE</span>
+          <h3>半日漫行：湖边看雾 → 窗边喝咖啡 → 山顶等日落</h3>
+          <p>三个地点相距不到四公里，走路加一段公交就能串起来，全程不用赶时间。</p>
+          <div class="ssc-route-steps">
+            <span>断桥晨雾</span><i></i><span>风荷咖啡</span><i></i><span>宝石山</span>
+          </div>
+          <a class="ssc-btn ssc-btn--light" href="plan.html" style="align-self:flex-start">
+            让 AI 排一条我的路线
+            <svg class="ssc-icon" style="width:15px;height:15px"><use href="images/icons.svg#icon-spark"></use></svg>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ssc-footer">
+      <p class="ssc-footer__brand">漫行 CITY GUIDE</p>
+      <p class="ssc-footer__slogan">把熟悉的日常，走成一段新的风景。</p>
+      <nav class="ssc-footer__links" aria-label="页脚导航">
+        <a href="about.html">关于漫行</a>
+        <a href="about.html#help">使用帮助</a>
+        <a href="about.html#tech">技术说明</a>
+        <a href="login.html">登录</a>
+        <a href="register.html">注册</a>
+        <a href="admin/index.html">后台管理</a>
+      </nav>
+      <p class="ssc-footer__copy">© 2026 漫行 City Guide · 大连东软信息学院《高级网页设计I》三级项目<br>孙绍词 · 24001010806</p>
+    </footer>
+
+    <nav class="ssc-tabbar" aria-label="底部导航">
+      <div class="ssc-tabbar__inner">
+        <a class="ssc-tab" href="index.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-home"></use></svg><span>首页</span></a>
+        <a class="ssc-tab" href="list.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-grid"></use></svg><span>分类</span></a>
+        <a class="ssc-tab" href="plan.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-spark"></use></svg><span>行程</span></a>
+        <a class="ssc-tab" href="favorites.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-heart"></use></svg><span>收藏</span></a>
+        <a class="ssc-tab" href="profile.html"><svg class="ssc-icon"><use href="images/icons.svg#icon-user"></use></svg><span>我的</span></a>
+      </div>
+    </nav>
+
+    <button class="ssc-backtop" id="sscBackTop" aria-label="返回顶部">
+      <svg class="ssc-icon"><use href="images/icons.svg#icon-up"></use></svg>
+    </button>
+    <div class="ssc-toast" id="sscToast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
